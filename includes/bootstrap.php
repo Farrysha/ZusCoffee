@@ -25,5 +25,7 @@ require_once __DIR__ . '/rbac.php';
 require_once __DIR__ . '/auth.php';
 require_once __DIR__ . '/flash.php';
 require_once __DIR__ . '/../partials/icons.php';   // icon(), brand_mark(), alert_box()
+require_once __DIR__ . '/response.php';            // json_ok(), session_payload()
+require_once __DIR__ . '/view.php';                // render_page()
 
 session_boot();          // also sends the security headers

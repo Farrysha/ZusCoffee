@@ -60,24 +60,24 @@ function enforce_session_rules(): void
 
     if ($now - (int) ($_SESSION['last_activity'] ?? $now) > SESSION_IDLE_MAX) {
         session_terminate('timeout');
-        redirect('login.php?reason=timeout');
+        redirect('login.html?reason=timeout');
     }
     if ($now - (int) ($_SESSION['login_time'] ?? $now) > SESSION_ABS_MAX) {
         session_terminate('timeout');
-        redirect('login.php?reason=expired');
+        redirect('login.html?reason=expired');
     }
     if (!hash_equals((string) ($_SESSION['ua_hash'] ?? ''), user_agent_hash())
         || !hash_equals((string) ($_SESSION['ip'] ?? ''), client_ip())) {
         log_auth_event((int) $_SESSION['user_id'], 'fingerprint_mismatch');
         session_terminate('fingerprint');
-        redirect('login.php?reason=security');
+        redirect('login.html?reason=security');
     }
 
     // The server-side row is the source of truth (admin force-logout, logout
     // in another tab, database reset during the demo).
     if (!session_row_is_live()) {
         session_terminate('revoked');
-        redirect('login.php?reason=revoked');
+        redirect('login.html?reason=revoked');
     }
 
     $_SESSION['last_activity'] = $now;

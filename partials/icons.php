@@ -1,8 +1,10 @@
 <?php
 /**
- * Inline SVG icon set (24x24, 1.75 stroke) - one small function instead of an
- * icon font or a sprite image request. Inline SVG inherits currentColor, so an
- * icon always matches the text beside it, and nothing extra is downloaded.
+ * Inline SVG icon set (24x24, 1.75 stroke).
+ *
+ * Used by includes/view.php when PHP builds the permission-aware navigation.
+ * The HTML templates carry their own inline <svg> markup, so no icon font and
+ * no extra request is needed anywhere in the prototype.
  */
 declare(strict_types=1);
 
@@ -44,23 +46,4 @@ function icon(string $name, string $class = '', int $size = 20): string
     return '<svg' . $cls . ' width="' . $size . '" height="' . $size . '" viewBox="0 0 24 24"'
         . ' fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"'
         . ' stroke-linejoin="round" aria-hidden="true" focusable="false">' . $body . '</svg>';
-}
-
-/** Brand lock-up. $tone: 'light' on cream, 'navy' on a dark panel. */
-function brand_mark(string $tone = 'light', bool $plate = false, string $sub = 'COFFEE'): string
-{
-    $classes = 'brand brand--' . ($tone === 'navy' ? 'on-navy' : 'light') . ($plate ? ' brand--plate' : '');
-    return '<a class="' . $classes . '" href="' . e(BASE_URL) . '/index.php">'
-        . '<span class="brand__mark" aria-hidden="true">Z</span>'
-        . '<span class="brand__name">' . e(APP_NAME_SHORT) . '<small>' . e($sub) . '</small></span>'
-        . '</a>';
-}
-
-/** Alert box with the matching icon. */
-function alert_box(string $type, string $message): string
-{
-    $map = ['success' => 'check', 'error' => 'alert', 'warning' => 'alert', 'info' => 'info'];
-    $type = array_key_exists($type, $map) ? $type : 'info';
-    return '<div class="alert alert--' . $type . '" role="' . ($type === 'error' ? 'alert' : 'status') . '">'
-        . icon($map[$type]) . '<span>' . e($message) . '</span></div>';
 }

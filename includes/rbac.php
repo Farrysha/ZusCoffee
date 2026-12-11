@@ -69,7 +69,7 @@ const ROLE_HOME = [
     'customer' => 'customer/dashboard.php',
     'staff'    => 'staff/orders.php',
     'admin'    => 'admin/dashboard.php',
-    'guest'    => 'index.php',
+    'guest'    => 'index.html',
 ];
 
 function role_label(string $role): string
@@ -127,7 +127,7 @@ function require_login(): void
 {
     if (!is_logged_in()) {
         $target = $_SERVER['REQUEST_URI'] ?? '/';
-        redirect('login.php?next=' . urlencode($target) . '&reason=login_required');
+        redirect('login.html?next=' . urlencode($target) . '&reason=login_required');
     }
 }
 
@@ -146,7 +146,7 @@ function require_perm(string $permission): void
     if (!can($permission)) {
         if (!is_logged_in()) {
             $target = $_SERVER['REQUEST_URI'] ?? '/';
-            redirect('login.php?next=' . urlencode($target) . '&reason=login_required');
+            redirect('login.html?next=' . urlencode($target) . '&reason=login_required');
         }
         deny('perm', $permission);
     }

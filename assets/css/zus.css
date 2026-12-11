@@ -697,3 +697,22 @@ progress.bar::-webkit-progress-value { background: var(--blue-500);  border-radi
 progress.bar::-moz-progress-bar      { background: var(--blue-500);  border-radius: var(--r-pill); }
 progress.bar--err::-webkit-progress-value { background: var(--err); }
 progress.bar--err::-moz-progress-bar      { background: var(--err); }
+
+/* ------------------------------------------------------------------ *
+   13. Toasts - short confirmations from the JavaScript layer
+ * ------------------------------------------------------------------ */
+.zus-toast {
+    position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
+    z-index: 60; max-width: min(92vw, 30rem);
+    background: var(--navy-900); color: #E7ECF8;
+    padding: .8rem 1.1rem; border-radius: var(--r-md);
+    box-shadow: var(--shadow-lg); font-size: .9rem; font-weight: 500;
+    animation: toast-in .18s ease-out;
+}
+.zus-toast--success { background: #14593A; }
+.zus-toast--error   { background: #8A1E18; }
+.zus-toast.is-out   { opacity: 0; transition: opacity .35s ease; }
+@keyframes toast-in { from { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* skeleton row while a table loads */
+.cell-empty { font-size: .9rem; }

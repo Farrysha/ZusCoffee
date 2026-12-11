@@ -205,7 +205,7 @@ function mail_staff_invite(string $email, string $name, string $role, string $te
         . '<p>Temporary password: <code style="background:#f4f1ec;padding:4px 8px;'
         . 'border-radius:4px">' . htmlspecialchars($tempPassword) . '</code></p>'
         . '<p>Please sign in at <a href="' . htmlspecialchars(BASE_URL)
-        . '/login.php?portal=staff">the staff portal</a> and change it.</p>';
+        . '/login.html?portal=staff">the staff portal</a> and change it.</p>';
     return send_mail($email, $name, 'Your ' . APP_NAME . ' staff account',
         mail_layout('Staff account created', $inner));
 }

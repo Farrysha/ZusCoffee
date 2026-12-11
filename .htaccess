@@ -3,8 +3,8 @@
 # Rubric: "securing files and folders" (Security row)
 # ---------------------------------------------------------------------
 
-# index.php is the entry point (project requirement 9)
-DirectoryIndex index.php index.html
+# index.html is the entry point (project requirement 9 allows either)
+DirectoryIndex index.html index.php
 
 # No directory listings: stops folder browsing / information disclosure
 Options -Indexes
@@ -37,6 +37,9 @@ ErrorDocument 404 /zus/index.php
     Header always set X-Frame-Options "DENY"
     Header always set Referrer-Policy "strict-origin-when-cross-origin"
     Header always unset X-Powered-By
+    # The .html pages are served by Apache without touching PHP, so the same
+    # policy that includes/security.php sends is repeated here for them.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'self'; frame-ancestors 'none'; base-uri 'self'"
 </IfModule>
 
 # Crude directory-traversal filter for anything that reaches the front door
