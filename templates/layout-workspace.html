@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<!--
+  Workspace layout for Outlet Staff and Administrator pages.
+  {{SIDENAV}} is built by PHP from the permission matrix, so a staff account
+  never sees the administrator sections.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111A3F">
+<meta name="robots" content="noindex">
+<meta name="base-url" content="{{BASE_URL}}">
+<meta name="csrf-token" content="{{CSRF}}">
+<title>{{TITLE}} &middot; {{APP_NAME}}</title>
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/css/zus.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="workspace" id="workspace">
+  <aside class="sidebar" aria-label="Workspace navigation">
+    <div class="sidebar__brand">
+      <a class="brand brand--light" href="{{BASE_URL}}/index.html">
+        <span class="brand__mark" aria-hidden="true">Z</span>
+        <span class="brand__name">{{APP_SHORT}}<small>{{ROLE_LABEL}}</small></span>
+      </a>
+    </div>
+
+    {{SIDENAV}}
+
+    <div class="sidebar__help">
+      <strong>Signed in as</strong>
+      <span>{{USER_NAME}}</span><br>
+      <span class="chip chip--{{ROLE}} u-mt-035">{{ROLE_LABEL}}</span>
+      <button type="button" class="btn btn--ghost btn--sm btn--block u-mt-07" data-logout>Log out</button>
+    </div>
+  </aside>
+
+  <div class="workspace__main">
+    <header class="workbar">
+      <button type="button" class="icon-btn sidebar-toggle" data-sidebar-toggle
+              aria-controls="workspace" aria-expanded="false" aria-label="Show navigation">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </button>
+      <span class="workbar__title">{{WORKBAR}}</span>
+
+      <div class="workbar__tools">
+        <span class="user-menu">
+          <span class="avatar">{{INITIALS}}</span>
+          <span>
+            <span class="user-menu__name">{{USER_NAME}}</span><br>
+            <span class="user-menu__role">{{ROLE_LABEL}}</span>
+          </span>
+        </span>
+      </div>
+    </header>
+
+    <main id="main" class="worksheet" data-flash>
+{{FLASH}}
+{{CONTENT}}
+    </main>
+  </div>
+</div>
+
+<script src="{{BASE_URL}}/assets/js/api.js"></script>
+<script src="{{BASE_URL}}/assets/js/ui.js"></script>
+<script src="{{BASE_URL}}/assets/js/validate.js"></script>
+<script src="{{BASE_URL}}/assets/js/account.js"></script>
+<script src="{{BASE_URL}}/assets/js/workspace.js"></script>
+</body>
+</html>

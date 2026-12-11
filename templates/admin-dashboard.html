@@ -1,0 +1,118 @@
+<!-- Administrator dashboard - SRS Figure 4.1.3.2.
+     Every figure here is fetched from api/stats.php by assets/js/workspace.js,
+     so this file is pure HTML. -->
+<div class="worksheet__head" data-page="admin-dashboard">
+  <div>
+    <h1 class="display title-lg">Dashboard</h1>
+    <p class="muted u-m0">Welcome back. Here is the account and access picture for your store.</p>
+  </div>
+  <div class="actions">
+    <span class="btn btn--ghost btn--sm">Last 30 days</span>
+    <a class="btn btn--primary btn--sm" href="{{BASE_URL}}/admin/members.php">Manage members</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Registered customers</span>
+      <span class="stat__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="9" cy="8" r="3.2"/><path d="M3 20a6 6 0 0 1 12 0"/><path d="M16.5 5.3a3.2 3.2 0 0 1 0 5.6M18 14.4A6 6 0 0 1 21 20"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" data-stat="customers">&mdash;</p>
+    <p class="stat__foot" data-stat="newWeek">&nbsp;</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Staff accounts</span>
+      <span class="stat__icon stat__icon--ok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" data-stat="staff">&mdash;</p>
+    <p class="stat__foot" data-stat="admins">&nbsp;</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Active sessions</span>
+      <span class="stat__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" data-stat="sessions">&mdash;</p>
+    <p class="stat__foot">Seen in the last 30 minutes</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Failed logins (24 h)</span>
+      <span class="stat__icon stat__icon--warn">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 4 2.8 20h18.4Z"/><path d="M12 10v4"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" data-stat="failed">&mdash;</p>
+    <p class="stat__foot" data-stat="failedNote">&nbsp;</p>
+  </div>
+</div>
+
+<div class="cols cols--2-1">
+  <section class="card">
+    <div class="card__head">
+      <div>
+        <h2>Recent registrations</h2>
+        <p class="muted">Latest accounts created on the prototype.</p>
+      </div>
+      <a class="btn btn--quiet btn--sm" href="{{BASE_URL}}/admin/members.php">View all</a>
+    </div>
+
+    <div class="table-scroll">
+      <table class="data">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th></tr></thead>
+        <tbody data-recent-body>
+          <tr><td colspan="5" class="cell-empty">Loading&hellip;</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="card__head">
+      <div>
+        <h2>Access activity</h2>
+        <p class="muted">Last 7 days, from the audit log.</p>
+      </div>
+    </div>
+    <div data-activity><p class="muted small">Loading&hellip;</p></div>
+    <a class="btn btn--ghost btn--sm btn--block u-mt-06" href="{{BASE_URL}}/admin/audit.php">Open the access log</a>
+  </section>
+</div>
+
+<section class="card u-mt">
+  <div class="card__head">
+    <div>
+      <h2>Reserved for the other task owners</h2>
+      <p class="muted">
+        Product CRUD (FR-08), the transaction summary with daily / weekly /
+        monthly filters and the chart plus PDF report (requirement 5.iii-5.v)
+        drop into this grid. Each page needs one guard line.
+      </p>
+    </div>
+  </div>
+  <pre><code>require_perm('product.manage');   // admin/products.php
+require_perm('report.view');      // admin/reports.php</code></pre>
+</section>

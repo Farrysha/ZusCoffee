@@ -1,0 +1,20 @@
+<!-- 403 page, rendered by 403.php after includes/rbac.php has logged the attempt. -->
+<section class="card u-narrow-lg">
+  <p class="stat__icon stat__icon--warn u-icon-center">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>
+    </svg>
+  </p>
+  <p class="kicker">Error 403</p>
+  <h1 class="display">Access denied</h1>
+  <p>
+    Your account does not have permission to open that page. You are signed in as
+    <span class="chip chip--{{ROLE}}">{{ROLE_LABEL}}</span>.
+  </p>
+  <p class="small muted">This attempt was recorded in the system access log.</p>
+  <div class="actions u-center">
+    <a class="btn btn--primary" href="{{BASE_URL}}/index.html">Back to the store</a>
+    <a class="btn btn--ghost" href="{{BASE_URL}}/login.html">Switch account</a>
+  </div>
+</section>

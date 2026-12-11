@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<!--
+  Member registration - SRS Figure 4.1.2.1.
+  Plain HTML; assets/js/validate.js ticks the five password rules live and
+  assets/js/auth.js submits to api/register.php without reloading.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111A3F">
+<meta name="description" content="Create a member account on the ZUS Coffee e-commerce prototype.">
+<title>Create your account &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+</head>
+<body class="auth-page">
+<a class="skip-link" href="#auth-form">Skip to the form</a>
+
+<div class="auth-grid">
+  <aside class="auth-panel">
+    <a class="brand brand--light brand--plate" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+
+    <div>
+      <p class="kicker auth-panel__kicker">Join the club</p>
+      <h1 class="auth-panel__title">Good Coffee.<br>Better with you.</h1>
+      <p class="auth-panel__lead">Create an account to save favourites, check out faster and follow every order.</p>
+    </div>
+
+    <figure class="auth-panel__art u-mt-auto">
+      <img src="assets/img/hot-latte.svg" alt="" width="480" height="320" loading="lazy" decoding="async">
+    </figure>
+    <p class="auth-panel__caption">A little more rewarding, every day.</p>
+    <p class="auth-panel__sub">Members keep their cart, their receipts and their order history in one place.</p>
+    <p class="auth-panel__foot">A necessity. Not a luxury.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-topbar">
+      <p class="breadcrumb u-m0">ZUS COFFEE <span>/</span> <span>ACCOUNT / REGISTER</span></p>
+      <a class="btn btn--quiet btn--sm" href="menu.html">Continue shopping</a>
+    </div>
+
+    <div class="auth-form-wrap" id="auth-form" data-flash>
+      <p class="pill-badge">Customer account</p>
+      <h1>Create your account</h1>
+      <p class="muted">A member account is needed to place an order (A-04). Browsing the menu stays open to everyone.</p>
+
+      <form id="register-form" method="post" action="api/register.php" novalidate autocomplete="on">
+        <div class="field">
+          <label for="full_name">Full name</label>
+          <span class="hint">Letters only. Spaces, hyphens and apostrophes are allowed between words.</span>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+            </span>
+            <input type="text" id="full_name" name="full_name" maxlength="100" required
+                   autocomplete="name" placeholder="Enter your full name">
+          </div>
+          <span class="field-error" data-error-for="full_name"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email address</label>
+          <span class="hint">Used to sign in and to receive your order confirmations.</span>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+              </svg>
+            </span>
+            <input type="email" id="email" name="email" maxlength="190" required
+                   autocomplete="email" placeholder="name@example.com">
+          </div>
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+
+        <div class="field">
+          <label for="phone">Phone number <span class="muted">(optional)</span></label>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+              </svg>
+            </span>
+            <input type="tel" id="phone" name="phone" maxlength="20" autocomplete="tel" placeholder="0123456789">
+          </div>
+          <span class="field-error" data-error-for="phone"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+            </span>
+            <input type="password" id="password" name="password" required minlength="6" maxlength="8"
+                   autocomplete="new-password" placeholder="Create a password">
+            <button type="button" class="icon-btn" data-toggle-password="password"
+                    aria-pressed="false" aria-label="Show password">
+              <span data-eye="show">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/>
+                </svg>
+              </span>
+              <span data-eye="hide" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.6 6.2A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.1 3.6M6.3 7.8A16.8 16.8 0 0 0 2 12s3.6 6 10 6a9.7 9.7 0 0 0 4-.8"/>
+                  <path d="m3 3 18 18"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <!-- the five rules from requirement 3.iii, ticked live by validate.js -->
+          <ul class="rules" id="password-rules" aria-live="polite">
+            <li data-rule="length">6-8 characters long</li>
+            <li data-rule="uppercase">At least ONE uppercase letter (A-Z)</li>
+            <li data-rule="numeric">At least ONE number (0-9)</li>
+            <li data-rule="special">At least ONE special character (!@#$%^&amp;*()-_=+[]{};:,.?)</li>
+            <li data-rule="nospace">No spaces</li>
+          </ul>
+          <span class="field-error" data-error-for="password"></span>
+        </div>
+
+        <div class="field">
+          <label for="password_confirm">Confirm password</label>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+            </span>
+            <input type="password" id="password_confirm" name="password_confirm" required
+                   minlength="6" maxlength="8" autocomplete="new-password" placeholder="Repeat your password">
+            <button type="button" class="icon-btn" data-toggle-password="password_confirm"
+                    aria-pressed="false" aria-label="Show password">
+              <span data-eye="show">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/>
+                </svg>
+              </span>
+              <span data-eye="hide" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.6 6.2A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.1 3.6M6.3 7.8A16.8 16.8 0 0 0 2 12s3.6 6 10 6a9.7 9.7 0 0 0 4-.8"/>
+                  <path d="m3 3 18 18"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <span class="field-error" data-error-for="password_confirm"></span>
+        </div>
+
+        <label class="check u-mb-11">
+          <input type="checkbox" id="agree_terms" name="agree_terms" value="1" required>
+          <span>I understand this is an academic prototype and that all payments are simulated.</span>
+        </label>
+        <span class="field-error" data-error-for="agree_terms"></span>
+
+        <button type="submit" class="btn btn--primary btn--block">
+          Create account
+          <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+          </svg>
+        </button>
+      </form>
+
+      <div class="callout callout--cream">
+        <div>
+          <strong>Already a member?</strong>
+          <p>Pick up where you left off.</p>
+        </div>
+        <a class="btn btn--quiet btn--sm" href="login.html">Log in</a>
+      </div>
+
+      <p class="center small u-mt-12">
+        Outlet staff and administrator accounts are created by the administrator, not from this form.
+      </p>
+    </div>
+
+    <footer class="auth-footer">
+      <span>&copy; 2026 ZUS Coffee &mdash; TMF3973 Group G03 prototype</span>
+      <span><a href="index.html">Privacy policy</a> &nbsp;&nbsp; <a href="index.html">Terms of use</a></span>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/validate.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

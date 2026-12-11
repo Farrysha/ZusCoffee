@@ -1,0 +1,53 @@
+<!-- Registered members (requirement 5.ii).
+     Search, sort, paging, suspend and reactivate all happen through
+     api/members.php without reloading the page - this is the clearest
+     demonstration of LU4 "content changes in realtime". -->
+<div class="worksheet__head" data-page="members">
+  <div>
+    <h1 class="display title-md">Registered members</h1>
+    <p class="muted u-m0" data-members-total>Loading&hellip;</p>
+  </div>
+  <span class="badge badge--info">member.view</span>
+</div>
+
+<ul class="pills">
+  <li><a class="pill" href="#" data-role-filter="" aria-current="true">All roles</a></li>
+  <li><a class="pill" href="#" data-role-filter="customer">Registered Customer</a></li>
+  <li><a class="pill" href="#" data-role-filter="staff">Outlet Staff</a></li>
+  <li><a class="pill" href="#" data-role-filter="admin">Administrator</a></li>
+</ul>
+
+<section class="card">
+  <div class="toolbar">
+    <span class="search-pill u-grow-14">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+           stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="skip-link" for="member-search">Search members</label>
+      <input type="search" id="member-search" placeholder="Search name or email" maxlength="80" class="u-grow">
+    </span>
+
+    <label for="member-sort">Sort</label>
+    <select id="member-sort" class="u-w-10">
+      <option value="newest">Newest first</option>
+      <option value="oldest">Oldest first</option>
+      <option value="name">Name A-Z</option>
+      <option value="last">Last login</option>
+    </select>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>#</th><th>Member</th><th>Role</th><th>Status</th>
+          <th>Outlet</th><th>Last login</th><th>Joined</th><th>Action</th>
+        </tr>
+      </thead>
+      <tbody data-members-body>
+        <tr><td colspan="8" class="cell-empty">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pagination" data-members-pager aria-label="Pagination"></nav>
+</section>
