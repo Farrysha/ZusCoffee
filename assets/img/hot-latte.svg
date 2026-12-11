@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original illustration: latte seen from above, used on the registration
+     panel. Replace with a photograph if the group prefers. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img"
+     aria-labelledby="hotTitle hotDesc" preserveAspectRatio="xMidYMid slice">
+  <title id="hotTitle">Latte seen from above</title>
+  <desc id="hotDesc">Illustration of a cup of latte with heart latte art on a saucer, seen from above.</desc>
+
+  <defs>
+    <radialGradient id="crema" cx="0.40" cy="0.34" r="0.78">
+      <stop offset="0"    stop-color="#D9AC7B"/>
+      <stop offset="0.62" stop-color="#B07C4C"/>
+      <stop offset="1"    stop-color="#8A5A33"/>
+    </radialGradient>
+    <linearGradient id="bgWash2" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#EEDDC7"/>
+      <stop offset="1" stop-color="#F9F1E5"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#bgWash2)"/>
+  <circle cx="406" cy="64" r="52" fill="#FFFFFF" opacity="0.34"/>
+  <g opacity="0.45" fill="#C9A87F">
+    <ellipse cx="70"  cy="252" rx="13" ry="9" transform="rotate(-24 70 252)"/>
+    <ellipse cx="102" cy="278" rx="13" ry="9" transform="rotate(16 102 278)"/>
+    <ellipse cx="44"  cy="288" rx="13" ry="9" transform="rotate(42 44 288)"/>
+  </g>
+
+  <!-- handle, behind the cup and clearly outlined so it reads on white -->
+  <path d="M318 132 a32 32 0 0 1 0 56" fill="none" stroke="#E4D6C0" stroke-width="20" stroke-linecap="round"/>
+  <path d="M318 136 a26 26 0 0 1 0 48" fill="none" stroke="#FFFFFF" stroke-width="11" stroke-linecap="round"/>
+
+  <!-- saucer and cup -->
+  <circle cx="236" cy="160" r="122" fill="#FFFFFF" opacity="0.55"/>
+  <circle cx="236" cy="160" r="108" fill="#FBF6EF"/>
+  <circle cx="236" cy="160" r="107" fill="none" stroke="#EFE4D3" stroke-width="2"/>
+  <circle cx="236" cy="160" r="88"  fill="#FFFFFF"/>
+  <circle cx="236" cy="160" r="79"  fill="url(#crema)"/>
+
+  <!-- heart latte art -->
+  <path d="M236 216
+           c-28 -20 -52 -36 -52 -58
+           a26 26 0 0 1 52 -14
+           a26 26 0 0 1 52 14
+           c0 22 -24 38 -52 58 Z"
+        fill="#F8F0E3" opacity="0.95"/>
+  <path d="M236 128 c-10 10 -14 22 -14 34" fill="none" stroke="#D9AC7B" stroke-width="3"
+        stroke-linecap="round" opacity="0.5"/>
+  <path d="M236 128 c10 10 14 22 14 34" fill="none" stroke="#D9AC7B" stroke-width="3"
+        stroke-linecap="round" opacity="0.5"/>
+
+  <!-- steam -->
+  <g fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.55">
+    <path d="M150 74 q10 -14 0 -28 t0 -22"/>
+    <path d="M178 62 q10 -12 0 -24"/>
+  </g>
+</svg>

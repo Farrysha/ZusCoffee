@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Original illustration for the ZUS Coffee prototype (TMF3973 G03).
+     SVG so it stays sharp at any size and costs ~3 KB. To use a photograph
+     instead, drop it in this folder and change the <img src> in
+     partials/auth_header.php - keep a 3:2 box. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img"
+     aria-labelledby="icedTitle icedDesc" preserveAspectRatio="xMidYMid slice">
+  <title id="icedTitle">Iced latte in a clear cup</title>
+  <desc id="icedDesc">Illustration of a tall iced latte with layered milk and coffee, ice cubes, a domed lid and a straw.</desc>
+
+  <defs>
+    <linearGradient id="bgWash" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F7ECDD"/>
+      <stop offset="1" stop-color="#E9D6BE"/>
+    </linearGradient>
+    <linearGradient id="coffee" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"    stop-color="#5E3419"/>
+      <stop offset="0.30" stop-color="#8B5428"/>
+      <stop offset="0.58" stop-color="#C08D55"/>
+      <stop offset="0.80" stop-color="#E8CFAE"/>
+      <stop offset="1"    stop-color="#F7EEE1"/>
+    </linearGradient>
+    <linearGradient id="gloss" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0"   stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#FFFFFF" stop-opacity="0.38"/>
+      <stop offset="1"   stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="cupClip">
+      <path d="M178 108 h124 l-13 176 a20 20 0 0 1 -20 18 h-58 a20 20 0 0 1 -20 -18 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="480" height="320" fill="url(#bgWash)"/>
+  <circle cx="86"  cy="56"  r="44" fill="#FFFFFF" opacity="0.32"/>
+  <circle cx="418" cy="258" r="66" fill="#D8C0A0" opacity="0.32"/>
+  <g opacity="0.45" fill="#C9A87F">
+    <ellipse cx="398" cy="78" rx="12" ry="8" transform="rotate(-20 398 78)"/>
+    <ellipse cx="426" cy="98" rx="12" ry="8" transform="rotate(18 426 98)"/>
+  </g>
+
+  <!-- straw, drawn first so the lid overlaps its base -->
+  <g transform="rotate(14 272 70)">
+    <rect x="263" y="18" width="16" height="92" rx="8" fill="#16204A"/>
+    <rect x="266" y="22" width="4"  height="80" rx="2" fill="#FFFFFF" opacity="0.22"/>
+  </g>
+
+  <ellipse cx="240" cy="304" rx="74" ry="12" fill="#111A3F" opacity="0.13"/>
+
+  <!-- liquid -->
+  <g clip-path="url(#cupClip)">
+    <rect x="170" y="100" width="140" height="210" fill="url(#coffee)"/>
+    <g fill="#FFFFFF" opacity="0.40">
+      <rect x="194" y="130" width="34" height="30" rx="9" transform="rotate(-14 211 145)"/>
+      <rect x="242" y="120" width="36" height="31" rx="9" transform="rotate(11 260 135)"/>
+      <rect x="216" y="170" width="32" height="28" rx="8" transform="rotate(24 232 184)"/>
+      <rect x="252" y="182" width="29" height="25" rx="7" transform="rotate(-9 266 194)"/>
+    </g>
+    <path d="M170 232 q34 -20 68 -2 t72 -8 v88 h-140 Z" fill="#F8F0E4" opacity="0.95"/>
+    <path d="M170 248 q34 -18 68 -2 t72 -8 v82 h-140 Z" fill="#FFFAF2" opacity="0.75"/>
+    <rect x="190" y="100" width="20" height="210" fill="url(#gloss)"/>
+    <rect x="286" y="100" width="9"  height="210" fill="#FFFFFF" opacity="0.16"/>
+  </g>
+  <path d="M178 108 h124 l-13 176 a20 20 0 0 1 -20 18 h-58 a20 20 0 0 1 -20 -18 Z"
+        fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="3"/>
+
+  <!-- domed lid -->
+  <path d="M176 96 q64 -46 128 0 Z" fill="#FDF9F3"/>
+  <path d="M176 96 q64 -46 128 0" fill="none" stroke="#E7DCCB" stroke-width="2"/>
+  <rect x="168" y="94" width="144" height="16" rx="8" fill="#FBF5EC"/>
+  <rect x="168" y="102" width="144" height="8"  rx="4" fill="#EADFCD"/>
+
+  <!-- neutral sleeve band: placeholder for the group's own sticker -->
+  <rect x="196" y="208" width="88" height="28" rx="14" fill="#FFFFFF" opacity="0.78"/>
+  <text x="240" y="227" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="13" font-weight="700" letter-spacing="2" fill="#16204A" opacity="0.9">ICED</text>
+</svg>
