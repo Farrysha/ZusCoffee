@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--
+  Storefront layout for signed-in customer pages.
+  PHP fills {{PLACEHOLDERS}} before sending this; everything else is plain
+  HTML. Edit this file like any web page.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF5EE">
+<meta name="description" content="ZUS Coffee e-commerce prototype - TMF3973 Group G03, UNIMAS.">
+<meta name="base-url" content="{{BASE_URL}}">
+<meta name="csrf-token" content="{{CSRF}}">
+<title>{{TITLE}} &middot; {{APP_NAME}}</title>
+<link rel="icon" href="{{BASE_URL}}/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="{{BASE_URL}}/assets/css/zus.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand brand--light" href="{{BASE_URL}}/index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">{{APP_SHORT}}<small>COFFEE</small></span>
+    </a>
+
+    <nav class="topnav__links" aria-label="Main navigation">{{NAV}}</nav>
+
+    <div class="topnav__tools">
+      <form class="search-pill" role="search" method="get" action="{{BASE_URL}}/menu.html">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+        </svg>
+        <label class="skip-link" for="q">Search drinks</label>
+        <input type="search" id="q" name="q" placeholder="Search your favourite drink..." maxlength="60">
+      </form>
+
+      <div class="user-menu">
+        <span class="avatar" aria-hidden="true">{{INITIALS}}</span>
+        <span>
+          <span class="user-menu__name">{{USER_NAME}}</span><br>
+          <span class="chip chip--{{ROLE}}">{{ROLE_LABEL}}</span>
+        </span>
+        <button type="button" class="icon-btn" data-logout aria-label="Log out" title="Log out">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M14 19H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h8"/><path d="m16 15 4-3-4-3"/><path d="M20 12H10"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page" data-flash>
+{{FLASH}}
+{{CONTENT}}
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>{{APP_NAME}} e-commerce prototype &middot; TMF3973 Web Application Development, Group G03, UNIMAS</span>
+    <span>Payments are simulated (C-01). &middot; Session ends after {{IDLE_MAX}} min of inactivity</span>
+  </div>
+</footer>
+
+<script src="{{BASE_URL}}/assets/js/api.js"></script>
+<script src="{{BASE_URL}}/assets/js/ui.js"></script>
+<script src="{{BASE_URL}}/assets/js/validate.js"></script>
+<script src="{{BASE_URL}}/assets/js/account.js"></script>
+</body>
+</html>

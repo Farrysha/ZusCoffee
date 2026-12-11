@@ -1,0 +1,27 @@
+<!-- Access log: the evidence screen for demo & QA. Entries come from
+     api/audit.php; the filter re-queries without a page reload. -->
+<div class="worksheet__head" data-page="audit">
+  <div>
+    <h1 class="display title-md">Access log</h1>
+    <p class="muted u-m0">Most recent 100 entries from <code>auth_audit_log</code>.</p>
+  </div>
+  <span class="badge badge--info">audit.view</span>
+</div>
+
+<section class="card">
+  <div class="toolbar">
+    <label for="audit-event">Event</label>
+    <select id="audit-event" class="u-w-16">
+      <option value="">All events</option>
+    </select>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data">
+      <thead><tr><th>When</th><th>Event</th><th>Account</th><th>Detail</th><th>IP address</th></tr></thead>
+      <tbody data-audit-body>
+        <tr><td colspan="5" class="cell-empty">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>

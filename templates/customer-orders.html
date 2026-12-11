@@ -1,0 +1,53 @@
+<!-- Order history - SRS Figure 4.1.2.7. The FR-07 task owner replaces the
+     sample card with rows from the orders table; the filter pills already
+     work in the browser without a page reload. -->
+<header class="page__head">
+  <p class="breadcrumb">Account <span>/</span> Orders</p>
+  <h1 class="display">Your coffee memories.</h1>
+  <p class="muted">Track your next sip or bring back an old favourite.</p>
+</header>
+
+<ul class="pills">
+  <li><a class="pill" href="#" data-order-filter="all" aria-current="true">All orders</a></li>
+  <li><a class="pill" href="#" data-order-filter="Preparing">Preparing</a></li>
+  <li><a class="pill" href="#" data-order-filter="Ready">Ready</a></li>
+  <li><a class="pill" href="#" data-order-filter="Completed">Completed</a></li>
+</ul>
+
+<div class="alert alert--info" role="status">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+       stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/></svg>
+  <span>Order history is implemented by the FR-07 task owner. The card below shows the markup and the access rule to follow.</span>
+</div>
+
+<article class="record" data-order-status="Ready" aria-label="Example order card">
+  <div class="record__top">
+    <div>
+      <p class="record__id u-m0">#ZUS261117001</p>
+      <p class="small muted u-m0">17 Nov 2026 &middot; 9:24 AM</p>
+    </div>
+    <span class="badge badge--ok">Ready for pickup</span>
+  </div>
+  <div class="record__body">
+    <span class="record__thumb"><img src="{{BASE_URL}}/assets/img/iced-latte.svg" alt="" width="72" height="72"></span>
+    <div class="record__meta">
+      <h3>Iced Americano + Matcha Latte</h3>
+      <p class="small muted u-m0">RM 31.80 &middot; 2 items &middot; ZUS Coffee UNIMAS</p>
+    </div>
+    <a class="btn btn--primary btn--pill" href="#">Track order</a>
+  </div>
+</article>
+
+<section class="card">
+  <h2>Contract for the FR-07 task owner</h2>
+  <pre><code>// api/orders.php
+require_perm('order.view_own');
+
+$orders = db_run(
+    'SELECT * FROM orders WHERE user_id = :uid ORDER BY created_at DESC',
+    [':uid' =&gt; current_user_id()]        // FR-07 AC-2
+)-&gt;fetchAll();
+
+// single order: role is not enough, check ownership
+require_owner_or_perm((int) $order['user_id'], 'order.view_all');</code></pre>
+</section>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<!-- PLACEHOLDER owned by the FR-02 / FR-03 task owner. The guest boundary
+     is what matters here: browsing is public, the cart is not. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Menu of the ZUS Coffee e-commerce prototype.">
+<title>Menu &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand brand--light" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+    <nav class="topnav__links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html" aria-current="page">Menu</a>
+      <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
+      <a href="staff/orders.php" data-needs-perm="orderqueue.view" hidden>Order queue</a>
+      <a href="admin/dashboard.php" data-needs-perm="member.view" hidden>Admin</a>
+    </nav>
+    <div class="topnav__tools" data-account-box></div>
+  </div>
+</header>
+
+<main id="main" class="page" data-flash>
+  <header class="page__head">
+    <p class="kicker">Menu</p>
+    <h1 class="display">Find your next favourite.</h1>
+    <p class="muted">Browsing is open to everyone. Ordering needs a member account.</p>
+  </header>
+
+  <ul class="pills">
+    <li><a class="pill" href="menu.html" aria-current="true">All drinks</a></li>
+    <li><a class="pill" href="menu.html?c=coffee">Coffee</a></li>
+    <li><a class="pill" href="menu.html?c=non-coffee">Non-coffee</a></li>
+    <li><a class="pill" href="menu.html?c=food">Food</a></li>
+  </ul>
+
+  <div class="callout callout--cream u-mb" data-needs-perm="account.register">
+    <div>
+      <strong>Browsing as a guest</strong>
+      <p>Register or log in to add items to a cart and check out.</p>
+    </div>
+    <span class="actions">
+      <a class="btn btn--primary btn--sm" href="register.html">Create account</a>
+      <a class="btn btn--ghost btn--sm" href="login.html">Log in</a>
+    </span>
+  </div>
+
+  <section class="card">
+    <h2>Product catalogue</h2>
+    <p class="muted u-m0">
+      Implemented by the FR-02 / FR-03 task owner. This page demonstrates the
+      permission boundary the account module provides.
+    </p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Group G03, UNIMAS</span>
+    <span>Payments are simulated (C-01).</span>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+</body>
+</html>

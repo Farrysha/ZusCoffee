@@ -1,0 +1,6 @@
+# real credentials never reach GitHub - share config.sample.php instead
+/config/config.php
+/storage/*.log
+.DS_Store
+Thumbs.db
+*.zip

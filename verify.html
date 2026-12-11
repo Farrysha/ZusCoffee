@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<!-- Email verification landing page; the token is checked by api/verify.php. -->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Email verification &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+</head>
+<body class="auth-page">
+<div class="auth-grid">
+  <aside class="auth-panel">
+    <a class="brand brand--light brand--plate" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+    <div>
+      <p class="kicker auth-panel__kicker">Almost there</p>
+      <h1 class="auth-panel__title">One tap<br>from your first cup.</h1>
+      <p class="auth-panel__lead">Verifying your email keeps your orders and receipts tied to the right account.</p>
+    </div>
+    <figure class="auth-panel__art u-mt-auto">
+      <img src="assets/img/hot-latte.svg" alt="" width="480" height="320" loading="lazy">
+    </figure>
+    <p class="auth-panel__foot">A necessity. Not a luxury.</p>
+  </aside>
+
+  <main class="auth-main">
+    <div class="auth-topbar">
+      <p class="breadcrumb u-m0">ZUS COFFEE <span>/</span> <span>ACCOUNT / VERIFY</span></p>
+      <a class="btn btn--quiet btn--sm" href="index.html">Back to store</a>
+    </div>
+
+    <div class="auth-form-wrap">
+      <p class="pill-badge">Email verification</p>
+      <h1 id="verify-title">Checking your link&hellip;</h1>
+      <div id="verify-result"></div>
+      <div class="actions u-mt-1">
+        <a class="btn btn--primary" href="login.html">Go to log in</a>
+        <a class="btn btn--ghost" href="register.html">Register again</a>
+      </div>
+    </div>
+
+    <footer class="auth-footer">
+      <span>&copy; 2026 ZUS Coffee &mdash; TMF3973 Group G03 prototype</span>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>

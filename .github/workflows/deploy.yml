@@ -1,0 +1,68 @@
+# ---------------------------------------------------------------------
+# Deploy the prototype to the PHP + MySQL host (InfinityFree, ByetHost,
+# TinkerHost, Hostinger - anything with FTP).
+#
+# Every push to main uploads the changed files. Nothing secret is in the
+# repository: the FTP host, user and password come from GitHub Secrets.
+#
+# SET UP ONCE (repository owner):
+#   GitHub repo -> Settings -> Secrets and variables -> Actions -> New secret
+#     FTP_SERVER    ftpupload.net            (from your hosting control panel)
+#     FTP_USERNAME  if0_12345678
+#     FTP_PASSWORD  ********
+#     FTP_DIR       /htdocs/                 (InfinityFree uses /htdocs/)
+#
+# Then set config.php on the host once, by hand - it is git-ignored on
+# purpose, so it is never overwritten by a deploy.
+# ---------------------------------------------------------------------
+name: Deploy to web host
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:        # lets any member deploy from the Actions tab
+
+jobs:
+  check:
+    name: Check PHP and run the self-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+
+      - name: Lint every PHP file
+        run: find . -name '*.php' -print0 | xargs -0 -n1 php -l
+
+      - name: Run the module self-test
+        run: php tests/selftest.php
+
+  deploy:
+    name: Upload to the host
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: FTP upload
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server:   ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_DIR }}
+          # Never upload these - config.php holds the live credentials and is
+          # kept on the server by hand; the rest has no business on a web host.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/tests/**
+            **/tools/**
+            **/config/config.php
+            **/storage/*.log
+            **/README.md
+            **/database/**

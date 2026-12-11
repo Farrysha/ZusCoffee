@@ -1,0 +1,58 @@
+<!-- Outlet staff order queue - FR-09 AC-3.
+     Staff see their own outlet only; an administrator opening this page sees
+     every outlet. The orders table belongs to the FR-06 / FR-09 task owner. -->
+<div class="worksheet__head">
+  <div>
+    <h1 class="display title-md">Order queue</h1>
+    <p class="muted u-m0">{{SUBTITLE}}</p>
+  </div>
+  <span class="chip chip--{{ROLE}}">{{ROLE_LABEL}}</span>
+</div>
+
+<ul class="pills">
+  <li><a class="pill" href="#" data-order-filter="all" aria-current="true">All</a></li>
+  <li><a class="pill" href="#" data-order-filter="Pending">Pending</a></li>
+  <li><a class="pill" href="#" data-order-filter="Preparing">Preparing</a></li>
+  <li><a class="pill" href="#" data-order-filter="Ready">Ready</a></li>
+  <li><a class="pill" href="#" data-order-filter="Completed">Completed</a></li>
+</ul>
+
+<div class="alert alert--info" role="status">
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+       stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/></svg>
+  <span>The orders table is not in the database yet (FR-06 / FR-09 task owner). The guard on this page is already live: a Registered Customer who opens this URL gets 403.</span>
+</div>
+
+<div class="cols cols--2-1">
+  <section class="card">
+    <h2>Contract for the FR-09 task owner</h2>
+    <pre><code>// api/orders-queue.php
+require_perm('orderqueue.view');        // page guard
+require_perm('order.update_status');    // before an UPDATE
+
+// staff stay inside their own outlet
+if (!can('order.view_all')) {
+    $sql .= ' WHERE outlet_id = :oid';
+    $params[':oid'] = $_SESSION['outlet_id'];
+}
+
+// whitelist the status - never trust $_POST
+$allowed = ['Pending','Preparing','Ready','Completed'];
+if (!in_array($status, $allowed, true)) { /* reject */ }</code></pre>
+  </section>
+
+  <section class="card">
+    <h2>Status vocabulary</h2>
+    <p class="muted">FR-09 AC-2 fixes these four values; the badges are already styled.</p>
+    <div class="actions">
+      <span class="badge badge--warn">Pending</span>
+      <span class="badge badge--info">Preparing</span>
+      <span class="badge badge--ok">Ready</span>
+      <span class="badge badge--neutral">Completed</span>
+    </div>
+    <p class="small muted u-mt-1">
+      Every status change should be written to the audit log or an order
+      history table so the customer's tracking view stays truthful (FR-09 AC-4).
+    </p>
+  </section>
+</div>

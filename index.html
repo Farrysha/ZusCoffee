@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<!--
+  Main page of the prototype. Requirement 9 is satisfied here: the web
+  application starts at index.html. The header and the role chip are filled
+  in by assets/js/ui.js from api/session.php, so this file stays plain HTML.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF5EE">
+<meta name="description" content="ZUS Coffee e-commerce prototype - TMF3973 Web Application Development, Group G03, UNIMAS.">
+<title>ZUS Coffee &middot; Online ordering prototype</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand brand--light" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+
+    <nav class="topnav__links" aria-label="Main navigation">
+      <a href="index.html" aria-current="page">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
+      <a href="staff/orders.php" data-needs-perm="orderqueue.view" hidden>Order queue</a>
+      <a href="admin/dashboard.php" data-needs-perm="member.view" hidden>Admin</a>
+    </nav>
+
+    <div class="topnav__tools" data-account-box>
+      <!-- filled from api/session.php -->
+      <span class="chip chip--guest">Guest</span>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="page" data-flash>
+
+  <section class="card hero">
+    <div>
+      <p class="kicker">Your daily dose of good</p>
+      <h1 class="display title-xl">Good Coffee. Good Vibes.</h1>
+      <p class="u-measure">
+        Browse the menu as a guest. Create a member account to build a cart,
+        check out with our simulated payment and follow every order.
+      </p>
+      <div class="actions">
+        <a class="btn btn--primary btn--pill" href="menu.html">Browse the menu</a>
+        <a class="btn btn--ghost btn--pill" href="register.html">Create an account</a>
+        <a class="btn btn--quiet btn--pill" href="login.html">Log in</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="card u-mt">
+    <div class="card__head">
+      <div>
+        <h2>You are browsing as <span class="chip chip--guest" data-field="roleChip">Guest</span></h2>
+        <p class="muted">
+          Permissions this role holds in the access-control matrix
+          (<code>includes/rbac.php</code>). The list comes from
+          <code>api/session.php</code>, and the server re-checks every one of
+          them on the target page.
+        </p>
+      </div>
+    </div>
+    <ul class="perm-list" data-permissions></ul>
+  </section>
+
+  <section class="card u-mt">
+    <h2>Two doors into the prototype</h2>
+    <div class="cols cols--2-1 u-mt-08">
+      <div class="callout callout--cream">
+        <div>
+          <strong>Customers</strong>
+          <p>Register, then log in to order.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="login.html">Member login</a>
+      </div>
+      <div class="callout callout--blue">
+        <span class="callout__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>
+          </svg>
+        </span>
+        <div class="u-grow-8">
+          <strong>Staff &amp; admin</strong>
+          <p>Accounts are issued by the administrator.</p>
+        </div>
+        <a class="btn btn--ghost btn--sm" href="login.html?portal=staff">Workspace login</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Web Application Development, Group G03, UNIMAS</span>
+    <span>Payments are simulated (C-01).</span>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/home.js"></script>
+</body>
+</html>

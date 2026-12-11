@@ -1,0 +1,83 @@
+<!-- Customer dashboard. Figures arrive from api/account.php. -->
+<header class="page__head" data-page="account">
+  <p class="breadcrumb">Account <span>/</span> Overview</p>
+  <h1 class="display">Hello, <span data-field="firstName">there</span>.</h1>
+  <p class="muted">Everything about your {{APP_SHORT}} account in one place.</p>
+</header>
+
+<div class="stats">
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Member since</span>
+      <span class="stat__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="8" r="3.4"/><path d="M5 20a7 7 0 0 1 14 0"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" data-field="memberSince">&mdash;</p>
+    <p class="stat__foot">Account status: <span data-field="status">&mdash;</span></p>
+  </div>
+
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Last sign-in</span>
+      <span class="stat__icon stat__icon--ok">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="m8.2 12.3 2.6 2.6 5-5.2"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value stat__value--sm" data-field="lastLogin">&mdash;</p>
+    <p class="stat__foot">From this device and network.</p>
+  </div>
+
+  <div class="stat">
+    <div class="stat__top">
+      <span class="stat__label">Session ends in</span>
+      <span class="stat__icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"/><path d="M12 7v5.2l3.2 2"/>
+        </svg>
+      </span>
+    </div>
+    <p class="stat__value" id="session-countdown" data-remaining="{{IDLE_LEFT}}">&mdash;</p>
+    <p class="stat__foot">Idle timeout, shown live and enforced on the server.</p>
+  </div>
+</div>
+
+<div class="cols cols--2-1">
+  <section class="card">
+    <div class="card__head">
+      <div>
+        <h2>What you can do</h2>
+        <p class="muted">Your member permissions, straight from the access-control matrix.</p>
+      </div>
+    </div>
+    <div class="actions u-mb-1">
+      <a class="btn btn--primary btn--pill" href="{{BASE_URL}}/menu.html">Browse the menu</a>
+      <a class="btn btn--ghost btn--pill" href="{{BASE_URL}}/customer/orders.php">My orders</a>
+      <a class="btn btn--ghost btn--pill" href="{{BASE_URL}}/customer/profile.php">Profile &amp; password</a>
+    </div>
+    <ul class="perm-list" data-permissions></ul>
+  </section>
+
+  <section class="card">
+    <h2>Your details</h2>
+    <table class="data data--compact">
+      <tbody>
+        <tr><th scope="row" class="th-plain">Name</th>  <td><strong data-field="fullName">&mdash;</strong></td></tr>
+        <tr><th scope="row" class="th-plain">Email</th> <td data-field="email">&mdash;</td></tr>
+        <tr><th scope="row" class="th-plain">Phone</th> <td data-field="phone">&mdash;</td></tr>
+        <tr><th scope="row" class="th-plain">Role</th>  <td><span class="chip chip--customer" data-field="roleChip">Registered Customer</span></td></tr>
+      </tbody>
+    </table>
+    <p class="small muted u-mt-08">
+      Cart, checkout and receipts are built by the FR-05 / FR-06 task owners and
+      plug into this session.
+    </p>
+  </section>
+</div>

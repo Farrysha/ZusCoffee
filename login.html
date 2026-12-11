@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<!--
+  Login - SRS Figure 4.1.2.1 (customer) and Figure 4.1.3.1 (admin).
+  One HTML page serves both interfaces: ?portal=staff swaps the panel and the
+  copy, and assets/js/auth.js can swap them again without reloading.
+  The form posts to api/login.php - with JavaScript through fetch(), without
+  it as an ordinary form submit.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111A3F">
+<meta name="description" content="Sign in to the ZUS Coffee e-commerce prototype (TMF3973 Group G03).">
+<title>Log in &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+</head>
+<body class="auth-page">
+<a class="skip-link" href="#auth-form">Skip to the form</a>
+
+<div class="auth-grid">
+
+  <!-- ===================== left: brand panel ===================== -->
+  <aside class="auth-panel">
+    <a class="brand brand--light brand--plate" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+
+    <!-- customer version -->
+    <div data-when-portal="customer">
+      <p class="kicker auth-panel__kicker">Your daily dose of good</p>
+      <h1 class="auth-panel__title">Good Coffee.<br>Good Vibes.</h1>
+      <p class="auth-panel__lead">Your favourites, your rewards, and your next great coffee.</p>
+    </div>
+
+    <!-- staff and administrator version -->
+    <div data-when-portal="staff" hidden>
+      <p class="kicker auth-panel__kicker">Admin workspace</p>
+      <h1 class="auth-panel__title">Good coffee.<br>Great control.</h1>
+      <p class="auth-panel__lead">One place to manage your products, orders and everyday operations.</p>
+    </div>
+
+    <figure class="auth-panel__art u-mt-auto" data-when-portal="customer">
+      <img src="assets/img/iced-latte.svg" alt="" width="480" height="320" loading="lazy" decoding="async">
+    </figure>
+    <p class="auth-panel__caption" data-when-portal="customer">A little more rewarding, every day.</p>
+    <p class="auth-panel__sub" data-when-portal="customer">Save your favourites. Order with ease. Earn rewards.</p>
+
+    <div class="feature-list" data-when-portal="staff" hidden>
+      <div class="feature">
+        <span class="feature__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m12 3 8 4.5v9L12 21l-8-4.5v-9Z"/><path d="m4 7.5 8 4.5 8-4.5M12 12v9"/>
+          </svg>
+        </span>
+        <div><h3>Products, kept in order</h3><p>Manage the menu and monitor stock levels.</p></div>
+      </div>
+      <div class="feature">
+        <span class="feature__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l1 12H5Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+        </span>
+        <div><h3>Every order, in view</h3><p>Track orders from the queue to completion.</p></div>
+      </div>
+      <div class="feature">
+        <span class="feature__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19V5"/><path d="M4 19h16"/><path d="m7 15 3.5-4 3 2.5L18 8"/>
+          </svg>
+        </span>
+        <div><h3>A clearer picture</h3><p>Stay informed with sales and store insights.</p></div>
+      </div>
+    </div>
+
+    <p class="auth-panel__foot">A necessity. Not a luxury.</p>
+  </aside>
+
+  <!-- ===================== right: the form ===================== -->
+  <main class="auth-main">
+    <div class="auth-topbar">
+      <p class="breadcrumb u-m0">
+        ZUS COFFEE <span>/</span>
+        <span data-when-portal="customer">ACCOUNT</span>
+        <span data-when-portal="staff" hidden>ADMIN</span>
+      </p>
+      <a class="btn btn--quiet btn--sm" href="menu.html">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M19 12H5"/><path d="m11 18-6-6 6-6"/>
+        </svg>
+        Continue shopping
+      </a>
+    </div>
+
+    <div class="auth-form-wrap" id="auth-form" data-flash>
+      <p class="pill-badge" data-when-portal="customer">Customer account</p>
+      <p class="pill-badge" data-when-portal="staff" hidden>Staff &amp; admin access</p>
+
+      <h1 data-when-portal="customer">Welcome back</h1>
+      <h1 data-when-portal="staff" hidden>Workspace login</h1>
+
+      <p class="muted" data-when-portal="customer">Log in for your favourites and a little more rewarding.</p>
+      <p class="muted" data-when-portal="staff" hidden>Sign in to your store management workspace.</p>
+
+      <form id="login-form" method="post" action="api/login.php" novalidate data-portal="customer">
+        <div class="field">
+          <label for="email">Email address</label>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>
+              </svg>
+            </span>
+            <input type="email" id="email" name="email" required autocomplete="username"
+                   placeholder="Enter your email address">
+          </div>
+          <span class="field-error" data-error-for="email"></span>
+        </div>
+
+        <div class="field">
+          <label for="password">Password</label>
+          <div class="input-shell">
+            <span class="input-shell__icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+              </svg>
+            </span>
+            <!-- type="password" keeps the characters hidden (requirement 3.iii) -->
+            <input type="password" id="password" name="password" required
+                   autocomplete="current-password" placeholder="Enter your password">
+            <button type="button" class="icon-btn" data-toggle-password="password"
+                    aria-pressed="false" aria-label="Show password">
+              <span data-eye="show">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6-10-6-10-6Z"/><circle cx="12" cy="12" r="2.6"/>
+                </svg>
+              </span>
+              <span data-eye="hide" hidden>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.6 6.2A9.9 9.9 0 0 1 12 6c6.4 0 10 6 10 6a17 17 0 0 1-3.1 3.6M6.3 7.8A16.8 16.8 0 0 0 2 12s3.6 6 10 6a9.7 9.7 0 0 0 4-.8"/>
+                  <path d="m3 3 18 18"/>
+                </svg>
+              </span>
+            </button>
+          </div>
+          <span class="field-error" data-error-for="password"></span>
+        </div>
+
+        <div class="field-row u-mb-12">
+          <label class="check" data-when-portal="customer">
+            <input type="checkbox" name="remember" value="1">
+            <span>Remember me</span>
+          </label>
+          <span data-when-portal="staff" hidden></span>
+          <a class="small" href="login.html?reason=forgot">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="btn btn--primary btn--block">
+          <span data-when-portal="customer">Log in</span>
+          <span data-when-portal="staff" hidden>Log in to dashboard</span>
+          <svg class="btn__arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+          </svg>
+        </button>
+      </form>
+
+      <!-- customer footer -->
+      <div data-when-portal="customer">
+        <div class="callout callout--cream">
+          <div>
+            <strong>New to ZUS?</strong>
+            <p>Your next favourite starts here.</p>
+          </div>
+          <a class="btn btn--quiet btn--sm" href="register.html">Create account</a>
+        </div>
+        <div class="auth-divider">Here for work?</div>
+        <p class="center small"><a href="login.html?portal=staff" data-portal-switch="staff">Staff &amp; admin login</a></p>
+      </div>
+
+      <!-- staff footer -->
+      <div data-when-portal="staff" hidden>
+        <div class="callout callout--blue">
+          <span class="callout__icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>
+            </svg>
+          </span>
+          <div class="u-grow-12">
+            <strong>For authorised team members only</strong>
+            <p>Use the account provided by your administrator. After 5 failed attempts, sign-in pauses for 15 minutes.</p>
+          </div>
+        </div>
+        <p class="center small u-mt-12">
+          Looking for your coffee? <a href="login.html" data-portal-switch="customer">Customer login</a>
+        </p>
+      </div>
+    </div>
+
+    <footer class="auth-footer">
+      <span>&copy; 2026 ZUS Coffee &mdash; TMF3973 Group G03 prototype</span>
+      <span><a href="index.html">Privacy policy</a> &nbsp;&nbsp; <a href="index.html">Terms of use</a></span>
+    </footer>
+  </main>
+</div>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/validate.js"></script>
+<script src="assets/js/auth.js"></script>
+</body>
+</html>
