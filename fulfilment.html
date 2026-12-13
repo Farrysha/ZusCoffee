@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<!--
+  FR-04 / MF-03 / EI-03  Outlet & Fulfilment Selection
+  Owner: Member 3 - Nurirzam Zeana Binti Muhammad Zamri (102885)
+
+  Pickup / Delivery toggle, Kuching-area outlet list with opening hours and
+  a live status + prep time (refreshed every 60 s), delivery address with
+  validation, and a delivery fee that updates as the area changes.
+  Behaviour: assets/js/fulfilment.js  ->  api/outlets.php, api/fulfilment.php
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF5EE">
+<meta name="description" content="Choose pickup or delivery - ZUS Coffee e-commerce prototype.">
+<title>Pickup or delivery &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+<link rel="stylesheet" href="assets/css/order.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand brand--light" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+    <nav class="topnav__links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="product.html">Order</a>
+      <a href="fulfilment.html" aria-current="page">Pickup &amp; delivery</a>
+      <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
+    </nav>
+    <div class="topnav__tools" data-account-box></div>
+  </div>
+</header>
+
+<main id="main" class="page" data-flash>
+  <header class="page__head">
+    <p class="kicker">Step 2 of 3 &middot; Fulfilment</p>
+    <h1 class="display">How would you like it?</h1>
+    <p class="muted u-m0">Pick up at a ZUS Coffee outlet near you, or have it delivered within Kuching and Samarahan.</p>
+  </header>
+
+  <form id="fulfil-form" class="cols cols--2-1" novalidate>
+    <div class="stack">
+
+      <!-- 1. Pickup vs Delivery -->
+      <fieldset class="mode-toggle" aria-describedby="mode-help">
+        <legend class="sr-only">Fulfilment method</legend>
+        <label class="mode-card">
+          <input type="radio" name="mode" value="pickup" checked>
+          <span class="mode-card__face">
+            <span class="mode-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.1a2 2 0 0 1-2 1.9H8.2a2 2 0 0 1-2-1.9Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+            </span>
+            <span><strong>Pickup</strong><small>Collect at the counter &middot; no fee</small></span>
+          </span>
+        </label>
+        <label class="mode-card">
+          <input type="radio" name="mode" value="delivery">
+          <span class="mode-card__face">
+            <span class="mode-card__icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+                   stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="17" r="2.5"/><circle cx="18" cy="17" r="2.5"/><path d="M8.5 17h7M14 6h3l3 6v5M3 6h9v8"/></svg>
+            </span>
+            <span><strong>Delivery</strong><small id="delivery-from">From RM 3.00</small></span>
+          </span>
+        </label>
+      </fieldset>
+      <p class="sr-only" id="mode-help">Changing this updates the outlet list and the fee below without reloading.</p>
+      <span class="field-error" data-error-for="mode"></span>
+
+      <!-- 2. Outlet list -->
+      <section class="card" aria-labelledby="outlet-title">
+        <div class="card__head">
+          <div>
+            <h2 id="outlet-title" class="u-m0">Choose an outlet</h2>
+            <p class="live-note"><span class="status-dot" aria-hidden="true"></span>
+              <span id="live-stamp">Checking opening hours…</span></p>
+          </div>
+          <div class="search-pill u-w-16">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+            </svg>
+            <label class="sr-only" for="outlet-search">Filter outlets</label>
+            <input type="search" id="outlet-search" placeholder="Filter by name or area" maxlength="40" autocomplete="off">
+          </div>
+        </div>
+        <ul class="outlet-list" id="outlet-list" aria-live="polite">
+          <li class="skeleton">Loading outlets…</li>
+        </ul>
+        <span class="field-error" data-error-for="outlet_id"></span>
+      </section>
+
+      <!-- 3. Delivery address (EI-03) - hidden in pickup mode -->
+      <section class="card" id="delivery-panel" aria-labelledby="addr-title" hidden>
+        <h2 id="addr-title">Delivery address</h2>
+        <p class="muted small">We deliver up to 10 km from the outlet. Fee: RM 3.00 for the first 3 km, then RM 0.80 per km.</p>
+
+        <div class="field-grid field-grid--2">
+          <div class="field">
+            <label for="recipient_name">Recipient name</label>
+            <div class="input-shell">
+              <input type="text" id="recipient_name" name="recipient_name" maxlength="100"
+                     autocomplete="name" placeholder="e.g. Nurul Ain">
+            </div>
+            <span class="field-error" data-error-for="recipient_name"></span>
+          </div>
+          <div class="field">
+            <label for="recipient_phone">Mobile number</label>
+            <div class="input-shell">
+              <input type="tel" id="recipient_phone" name="recipient_phone" maxlength="16"
+                     autocomplete="tel" inputmode="tel" placeholder="012-345 6789">
+            </div>
+            <span class="field-error" data-error-for="recipient_phone"></span>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="address_line">House / unit number and street</label>
+          <div class="input-shell">
+            <input type="text" id="address_line" name="address_line" maxlength="150"
+                   autocomplete="street-address" placeholder="e.g. No. 12, Lorong Tabuan Jaya 3">
+          </div>
+          <span class="field-error" data-error-for="address_line"></span>
+        </div>
+
+        <div class="field-grid field-grid--2">
+          <div class="field">
+            <label for="postcode">Postcode</label>
+            <div class="input-shell">
+              <input type="text" id="postcode" name="postcode" maxlength="5" inputmode="numeric"
+                     autocomplete="postal-code" placeholder="93350">
+            </div>
+            <span class="field-error" data-error-for="postcode"></span>
+          </div>
+          <div class="field">
+            <label for="zone_id">Area</label>
+            <select id="zone_id" name="zone_id" disabled>
+              <option value="">Choose an outlet first</option>
+            </select>
+            <span class="field-error" data-error-for="zone_id"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 4. Live summary -->
+    <aside class="card price-panel" aria-labelledby="sum-title">
+      <h2 id="sum-title">Summary</h2>
+      <ul class="breakdown" id="sum-list" aria-live="polite"></ul>
+      <div id="free-wrap" hidden>
+        <progress class="bar bar--gold" id="free-bar" max="100" value="0">0%</progress>
+        <p class="free-note" id="free-note"></p>
+      </div>
+      <div class="total-row">
+        <span class="total-row__label" id="eta-label">Ready in</span>
+        <span class="price-total" id="eta-value">-</span>
+      </div>
+      <div class="alert alert--info" id="cart-mode-note" hidden></div>
+      <button type="submit" class="btn btn--primary btn--block btn--pill" id="save-btn">
+        Confirm <span id="save-mode">pickup</span> <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+      </button>
+      <div class="actions u-mt-08" id="after-save" hidden>
+        <a class="btn btn--ghost btn--sm" href="customer/cart.php" data-needs-perm="cart.manage" hidden>Go to cart</a>
+        <a class="btn btn--quiet btn--sm" href="product.html">Add a drink</a>
+      </div>
+    </aside>
+  </form>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Group G03, UNIMAS</span>
+    <span>Outlets, hours and fees are demo values. Payments are simulated (C-01).</span>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/fulfilment.js"></script>
+</body>
+</html>
