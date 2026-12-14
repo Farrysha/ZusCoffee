@@ -1,0 +1,84 @@
+<link rel="stylesheet" href="{{BASE_URL}}/assets/css/checkout.css">
+
+<header class="page__head">
+  <p class="breadcrumb">Order <span>/</span> Checkout</p>
+  <h1 class="display">Simulated checkout</h1>
+  <p class="muted">Dummy payment only. A successful payment creates one order. A declined or cancelled payment leaves your cart as it is.</p>
+</header>
+
+<div id="ck-banner"></div>
+<p class="muted" id="ck-loading">Loading your cart&hellip;</p>
+
+<div id="ck-stage" hidden>
+  <div class="cols cols--2-1">
+    <div>
+      <section class="card" aria-labelledby="ck-items-title">
+        <h2 id="ck-items-title">Your order</h2>
+        <div id="ck-items"></div>
+        <div id="ck-totals"></div>
+      </section>
+      <section class="card u-mt" id="ck-fulfil" aria-labelledby="ck-fulfil-title" hidden>
+        <h2 id="ck-fulfil-title">Fulfilment</h2>
+        <div id="ck-fulfil-body"></div>
+      </section>
+      <div class="actions u-mt" id="ck-next" hidden>
+        <a class="btn btn--primary btn--pill" href="{{BASE_URL}}/product.html">Add a drink</a>
+        <a class="btn btn--ghost btn--pill" href="{{BASE_URL}}/fulfilment.html">Pickup or delivery</a>
+      </div>
+    </div>
+
+    <aside class="card" id="ck-pay">
+      <h2>Simulated card</h2>
+      <p class="small muted">No charge is sent to a bank. Use one of the demo cards, any future expiry, and any 3-digit code.</p>
+      <div class="actions u-mt-06">
+        <button type="button" class="btn btn--ghost btn--sm" data-demo-card="4242424242424242">Use success card</button>
+        <button type="button" class="btn btn--ghost btn--sm" data-demo-card="4000000000000002">Use declined card</button>
+      </div>
+      <form id="pay-form" class="u-mt" novalidate autocomplete="off">
+        <div class="field">
+          <label for="card_name">Name on card</label>
+          <div class="input-shell">
+            <input type="text" id="card_name" name="card_name" maxlength="100" autocomplete="off" placeholder="As on the account">
+          </div>
+          <span class="field-error" data-error-for="card_name"></span>
+        </div>
+        <div class="field">
+          <label for="card_number">Card number</label>
+          <div class="input-shell">
+            <input type="text" id="card_number" name="card_number" inputmode="numeric" maxlength="19"
+                   autocomplete="off" placeholder="4242 4242 4242 4242" spellcheck="false">
+          </div>
+          <span class="field-error" data-error-for="card_number"></span>
+          <span class="hint">4242 4242 4242 4242 succeeds. 4000 0000 0000 0002 is declined.</span>
+        </div>
+        <div class="checkout-split">
+          <div class="field">
+            <label for="card_expiry">Expiry</label>
+            <div class="input-shell">
+              <input type="text" id="card_expiry" name="card_expiry" inputmode="numeric" maxlength="7"
+                     autocomplete="off" placeholder="MM/YY">
+            </div>
+            <span class="field-error" data-error-for="card_expiry"></span>
+          </div>
+          <div class="field">
+            <label for="card_cvc">CVC</label>
+            <div class="input-shell">
+              <input type="password" id="card_cvc" name="card_cvc" inputmode="numeric" maxlength="3"
+                     autocomplete="off" placeholder="123">
+            </div>
+            <span class="field-error" data-error-for="card_cvc"></span>
+          </div>
+        </div>
+        <button type="submit" class="btn btn--primary btn--block btn--pill" id="pay-btn">
+          Pay now <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+      <button type="button" class="btn btn--ghost btn--block btn--pill u-mt-08" id="cancel-btn">Cancel payment</button>
+      <p class="small muted u-mt-08">Paying twice records one order. Cancel and decline do not clear the cart.</p>
+    </aside>
+  </div>
+</div>
+
+<section class="card" id="ck-done" hidden aria-live="polite"></section>
+
+<script src="{{BASE_URL}}/assets/js/checkout.js" defer></script>
