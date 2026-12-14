@@ -18,7 +18,7 @@
 define('APP_NAME', 'ZUS Coffee');
 define('APP_NAME_SHORT', 'ZUS');        // used by the brand lock-up
 define('APP_ENV',  'development');          // development | production
-define('BASE_URL', 'http://localhost:8080/zus/'); // no trailing slash
+define('BASE_URL', 'http://localhost/zus'); // no trailing slash
 
 // ---------- database ---------------------------------------------------
 // XAMPP / InfinityFree / ByetHost  -> 'mysql'
@@ -65,7 +65,7 @@ define('REQUIRE_EMAIL_VERIFICATION', false);
 define('VERIFY_TOKEN_TTL_HOURS', 24);
 
 // ---------- outgoing mail (Gmail app password) -------------------------
-define('MAIL_ENABLED',   false);   // set false while testing offline
+define('MAIL_ENABLED',   true);   // set false while testing offline
 define('MAIL_FROM',      'zus.g03.unimas@gmail.com');
 define('MAIL_FROM_NAME', 'ZUS Coffee (G03)');
 define('SMTP_HOST',      'smtp.gmail.com');
