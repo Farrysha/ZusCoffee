@@ -65,7 +65,7 @@ define('REQUIRE_EMAIL_VERIFICATION', false);
 define('VERIFY_TOKEN_TTL_HOURS', 24);
 
 // ---------- outgoing mail (Gmail app password) -------------------------
-define('MAIL_ENABLED',   true);   // set false while testing offline
+define('MAIL_ENABLED',   false);   // set false while testing offline
 define('MAIL_FROM',      'zus.g03.unimas@gmail.com');
 define('MAIL_FROM_NAME', 'ZUS Coffee (G03)');
 define('SMTP_HOST',      'smtp.gmail.com');
