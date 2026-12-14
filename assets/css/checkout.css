@@ -1,0 +1,64 @@
+/* =====================================================================
+   checkout.css - FR-06 simulated checkout
+   Owner: Member 5 - Darrel Deo Jaip (106946)
+
+   Loaded after zus.css. Uses the same tokens. No inline styles:
+   the page CSP is style-src 'self'.
+   ===================================================================== */
+
+[hidden] { display: none !important; }
+
+.checkout-line {
+    display: flex;
+    gap: .85rem;
+    align-items: center;
+    padding: .85rem 0;
+    border-bottom: 1px solid var(--line);
+    min-width: 0;
+}
+.checkout-line:last-child { border-bottom: 0; }
+.checkout-line img {
+    width: 4.25rem;
+    height: 4.25rem;
+    object-fit: contain;
+    background: var(--cream-200);
+    border-radius: var(--r-sm);
+    flex: 0 0 auto;
+}
+.checkout-line__meta { flex: 1 1 auto; min-width: 0; }
+.checkout-line__meta h3 { margin: 0 0 .15rem; font-size: 1rem; }
+.checkout-line__meta p { margin: 0; }
+.checkout-line__price { font-weight: 700; white-space: nowrap; }
+
+.checkout-totals { margin-top: .4rem; }
+.checkout-totals p {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: .35rem 0;
+}
+.checkout-totals .is-total {
+    margin-top: .7rem;
+    padding-top: .7rem;
+    border-top: 1px solid var(--line);
+    font-size: 1.15rem;
+}
+
+.checkout-split {
+    display: grid;
+    gap: 0 1rem;
+    grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 30rem) {
+    .checkout-split { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+}
+@media (min-width: 62rem) {
+    #ck-pay { position: sticky; top: 1rem; align-self: start; }
+}
+
+.checkout-code {
+    font-size: clamp(1.35rem, 3vw, 1.9rem);
+    letter-spacing: .03em;
+    margin: .15rem 0 .7rem;
+}
+.checkout-confirm p { margin: .25rem 0; }

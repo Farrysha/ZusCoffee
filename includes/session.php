@@ -30,8 +30,9 @@ function session_boot(): void
     ini_set('session.use_strict_mode', '1');   // refuse a session id we never issued
     ini_set('session.use_only_cookies', '1');  // never accept ?PHPSESSID=
     ini_set('session.cookie_httponly', '1');
-    ini_set('session.sid_length', '48');
-    ini_set('session.sid_bits_per_character', '5');
+    // PHP 8.4 rejects session.sid_length and session.sid_bits_per_character.
+    // Leaving them unset keeps the warning text out of the JSON response,
+    // which was blocking the session cookie and every registration.
     ini_set('session.gc_maxlifetime', (string) SESSION_ABS_MAX);
 
     session_name(SESSION_NAME);

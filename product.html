@@ -34,6 +34,7 @@
       <a href="menu.html">Menu</a>
       <a href="product.html" aria-current="page">Order</a>
       <a href="fulfilment.html">Pickup &amp; delivery</a>
+      <a href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
       <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
     </nav>
     <div class="topnav__tools" data-account-box></div>
@@ -128,6 +129,7 @@
         </button>
         <div class="actions u-mt-08" id="after-add" hidden>
           <a class="btn btn--ghost btn--sm" href="fulfilment.html">Pickup or delivery</a>
+          <a class="btn btn--quiet btn--sm" href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
           <a class="btn btn--quiet btn--sm" href="customer/cart.php" data-needs-perm="cart.manage" hidden>View cart</a>
           <a class="btn btn--quiet btn--sm" href="product.html">Another drink</a>
         </div>
