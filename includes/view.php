@@ -83,6 +83,10 @@ function nav_html(string $current): string
         ['menu',   'menu.html',                'Menu',       'catalog.view'],
         ['cart', 'customer/cart.php', 'Cart', 'cart.manage'],
         ['orders', 'customer/orders.php',      'My orders',  'order.view_own'],
+        ['home',     'index.html',              'Home',       null],
+        ['menu',     'menu.html',               'Menu',       'catalog.view'],
+        ['checkout', 'customer/checkout.php',   'Checkout',   'checkout.submit'],
+        ['orders',   'customer/orders.php',     'My orders',  'order.view_own'],
         ['queue',  'staff/orders.php',         'Order queue','orderqueue.view'],
         ['admin',  'admin/dashboard.php',      'Admin',      'member.view'],
     ];
