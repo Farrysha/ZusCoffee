@@ -139,6 +139,9 @@
     function wireLogout() {
         document.querySelectorAll('[data-logout]').forEach(function (btn) {
             btn.addEventListener('click', function () {
+                if (!window.confirm('Log out of your account?')) {
+                    return;
+                }
                 ZUS.post('api/logout.php').then(function (data) {
                     ZUS.go(data.next || 'login.html?reason=logged_out');
                 });

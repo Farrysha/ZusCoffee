@@ -33,6 +33,7 @@
       <a href="menu.html">Menu</a>
       <a href="product.html">Order</a>
       <a href="fulfilment.html" aria-current="page">Pickup &amp; delivery</a>
+      <a href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
       <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
     </nav>
     <div class="topnav__tools" data-account-box></div>
@@ -169,6 +170,7 @@
         Confirm <span id="save-mode">pickup</span> <span class="btn__arrow" aria-hidden="true">&rarr;</span>
       </button>
       <div class="actions u-mt-08" id="after-save" hidden>
+        <a class="btn btn--primary btn--sm" href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
         <a class="btn btn--ghost btn--sm" href="customer/cart.php" data-needs-perm="cart.manage" hidden>Go to cart</a>
         <a class="btn btn--quiet btn--sm" href="product.html">Add a drink</a>
       </div>
