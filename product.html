@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<!--
+  FR-03 / MF-02  Item Details & Customisation
+  Owner: Member 3 - Nurirzam Zeana Binti Muhammad Zamri (102885)
+
+  Plain HTML: the product, its options and prices are loaded by
+  assets/js/customize.js from api/product-options.php, and every click
+  updates the price without reloading the page (rubric LU4).
+  Open as product.html?id=1 ... ?id=8. Without an id it shows a picker
+  until the FR-02 menu links here.
+-->
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FAF5EE">
+<meta name="description" content="Customise your drink - ZUS Coffee e-commerce prototype.">
+<title>Customise your drink &middot; ZUS Coffee</title>
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/zus.css">
+<link rel="stylesheet" href="assets/css/order.css">
+</head>
+<body class="app">
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="topnav">
+  <div class="topnav__inner">
+    <a class="brand brand--light" href="index.html">
+      <span class="brand__mark" aria-hidden="true">Z</span>
+      <span class="brand__name">ZUS<small>COFFEE</small></span>
+    </a>
+    <nav class="topnav__links" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="menu.html">Menu</a>
+      <a href="product.html" aria-current="page">Order</a>
+      <a href="fulfilment.html">Pickup &amp; delivery</a>
+      <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
+    </nav>
+    <div class="topnav__tools" data-account-box></div>
+  </div>
+</header>
+
+<main id="main" class="page" data-flash>
+
+  <!-- Shown when no ?id= is given: quick picker so the module can be demoed alone -->
+  <section id="picker" hidden>
+    <header class="page__head">
+      <p class="kicker">Order</p>
+      <h1 class="display">Pick a drink to customise.</h1>
+      <p class="muted">Every option updates the price instantly.</p>
+    </header>
+    <ul class="pick-grid" id="pick-grid"></ul>
+  </section>
+
+  <!-- The customisation screen -->
+  <section id="customizer" hidden>
+    <p class="kicker u-mb-08"><a href="menu.html">Menu</a> / <span id="crumb-cat">Drink</span></p>
+
+    <div class="order-layout">
+
+      <!-- left: what you are ordering + where -->
+      <article class="card product-hero" aria-labelledby="product-name">
+        <div class="product-hero__art">
+          <img id="product-img" src="assets/img/iced-latte.svg" alt="" width="300" height="200">
+        </div>
+        <div>
+          <span class="badge badge--gold" id="product-cat">Coffee</span>
+          <h1 class="display u-mt-06" id="product-name">Loading…</h1>
+          <p class="muted u-m0" id="product-desc"></p>
+        </div>
+        <p class="product-hero__price"><strong id="product-base">RM 0.00</strong> <span>before options</span></p>
+
+        <!-- FR-04 link: which outlet this order goes to -->
+        <div class="outlet-chip" id="outlet-chip">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/>
+          </svg>
+          <span class="outlet-chip__text" id="outlet-chip-text">
+            <strong>No outlet chosen yet</strong>Choose pickup or delivery before checkout.
+          </span>
+          <a class="btn btn--ghost btn--sm" href="fulfilment.html">Choose</a>
+        </div>
+      </article>
+
+      <!-- right: the options. Built by customize.js from the database. -->
+      <form class="card custom-form" id="customize-form" novalidate>
+        <div class="card__head">
+          <div>
+            <h2 class="u-m0">Make it yours</h2>
+            <p class="muted small">Prices update as you choose.</p>
+          </div>
+        </div>
+
+        <div id="option-groups"><p class="skeleton">Loading options…</p></div>
+
+        <div class="field note-wrap">
+          <label for="note">Special barista note <span class="muted small">(optional)</span></label>
+          <textarea id="note" name="note" rows="3" maxlength="140"
+                    placeholder="e.g. Less ice please, extra hot" aria-describedby="note-count"></textarea>
+          <span class="counter" id="note-count" aria-live="polite">0 / 120</span>
+          <span class="field-error" data-error-for="note"></span>
+        </div>
+
+        <div class="field">
+          <span class="field__label" id="qty-label">Quantity</span>
+          <div class="stepper" role="group" aria-labelledby="qty-label">
+            <button type="button" id="qty-minus" aria-label="One less">&minus;</button>
+            <output id="qty" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="One more">+</button>
+          </div>
+          <span class="field-error" data-error-for="quantity"></span>
+        </div>
+      </form>
+
+      <!-- left (desktop) / bottom (phone): live price -->
+      <aside class="card price-panel" aria-labelledby="price-title">
+        <h2 id="price-title">Your drink</h2>
+        <p class="summary-line" id="summary-line">-</p>
+        <ul class="breakdown" id="breakdown" aria-live="polite"></ul>
+        <div class="total-row">
+          <span class="total-row__label">Total</span>
+          <span class="price-total" id="price-total" aria-live="polite">RM 0.00</span>
+        </div>
+        <div class="alert alert--info" id="cart-mode-note" hidden></div>
+        <button type="button" class="btn btn--primary btn--block btn--pill" data-add-to-cart>
+          Add to cart <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+        </button>
+        <div class="actions u-mt-08" id="after-add" hidden>
+          <a class="btn btn--ghost btn--sm" href="fulfilment.html">Pickup or delivery</a>
+          <a class="btn btn--quiet btn--sm" href="customer/cart.php" data-needs-perm="cart.manage" hidden>View cart</a>
+          <a class="btn btn--quiet btn--sm" href="product.html">Another drink</a>
+        </div>
+      </aside>
+    </div>
+
+    <!-- phone only: total + button stay on screen -->
+    <div class="buybar" aria-hidden="false">
+      <span class="buybar__total"><small>Total</small><span id="buybar-total">RM 0.00</span></span>
+      <button type="button" class="btn btn--primary btn--pill" data-add-to-cart>Add to cart</button>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Group G03, UNIMAS</span>
+    <span>Prices are demo values. Payments are simulated (C-01).</span>
+  </div>
+</footer>
+
+<script src="assets/js/api.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/customize.js"></script>
+</body>
+</html>
