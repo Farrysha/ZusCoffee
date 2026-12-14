@@ -79,6 +79,10 @@ function fill_placeholders(string $html, array $opts): string
 function nav_html(string $current): string
 {
     $items = [
+        ['home',   'index.html',               'Home',       null],
+        ['menu',   'menu.html',                'Menu',       'catalog.view'],
+        ['cart', 'customer/cart.php', 'Cart', 'cart.manage'],
+        ['orders', 'customer/orders.php',      'My orders',  'order.view_own'],
         ['home',     'index.html',              'Home',       null],
         ['menu',     'menu.html',               'Menu',       'catalog.view'],
         ['checkout', 'customer/checkout.php',   'Checkout',   'checkout.submit'],
