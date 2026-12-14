@@ -1,0 +1,73 @@
+<!-- Shopping cart and order summary 
+     Pure HTML. assets/js/cart.js fills the list and the totals from
+     api/cart.php; every change redraws in place without a reload (LU4). -->
+<header class="page__head" data-page="cart">
+  <p class="breadcrumb">Order <span>/</span> Cart</p>
+  <h1 class="display">Your bag.</h1>
+  <p class="muted u-m0">Review your drinks, change the quantity, then head to checkout.</p>
+</header>
+
+<div class="cols cols--2-1">
+
+  <section class="card" aria-labelledby="cart-title">
+    <div class="card__head">
+      <div>
+        <h2 id="cart-title" class="u-m0">Items</h2>
+        <p class="muted small u-m0" id="cart-count" aria-live="polite">Loading&hellip;</p>
+      </div>
+      <button type="button" class="btn btn--ghost btn--sm" id="clear-cart" hidden>Clear cart</button>
+    </div>
+
+    <ul class="cart-list" id="cart-items" aria-live="polite">
+      <li class="cart-skeleton">Loading your cart&hellip;</li>
+    </ul>
+
+    <div class="cart-empty" id="cart-empty" hidden>
+      <p class="kicker">Nothing here yet</p>
+      <h3>Your bag is empty.</h3>
+      <p class="muted">Pick a drink, make it yours, and it will show up here.</p>
+      <a class="btn btn--primary btn--pill" href="{{BASE_URL}}/menu.html">Browse the menu</a>
+    </div>
+  </section>
+
+  <aside class="card cart-summary" aria-labelledby="sum-title">
+    <h2 id="sum-title">Order summary</h2>
+
+    <div class="cart-fulfil" id="cart-fulfil">
+      <p class="cart-fulfil__text" id="cart-fulfil-text">Checking your outlet&hellip;</p>
+      <a class="btn btn--quiet btn--sm" id="cart-fulfil-link" href="{{BASE_URL}}/fulfilment.html">Change</a>
+    </div>
+
+    <dl class="cart-rows">
+      <div class="cart-rows__row">
+        <dt>Subtotal</dt>
+        <dd id="sum-subtotal">RM 0.00</dd>
+      </div>
+      <div class="cart-rows__row">
+        <dt id="sum-fee-label">Delivery fee</dt>
+        <dd id="sum-fee">RM 0.00</dd>
+      </div>
+    </dl>
+
+    <div id="free-wrap" hidden>
+      <progress class="bar" id="free-bar" max="100" value="0">0%</progress>
+      <p class="small muted cart-free-note" id="free-note"></p>
+    </div>
+
+    <div class="cart-total">
+      <span class="cart-total__label">Total</span>
+      <span class="cart-total__value" id="sum-total" aria-live="polite">RM 0.00</span>
+    </div>
+
+    <ul class="cart-blockers" id="cart-blockers" role="status" hidden></ul>
+
+    <a class="btn btn--primary btn--block btn--pill" id="checkout-link"
+       href="{{BASE_URL}}/customer/checkout.php" hidden>
+      Proceed to checkout <span class="btn__arrow" aria-hidden="true">&rarr;</span>
+    </a>
+    <button type="button" class="btn btn--primary btn--block btn--pill" id="checkout-off" disabled>
+      Proceed to checkout
+    </button>
+    <a class="btn btn--quiet btn--block u-mt-06" href="{{BASE_URL}}/menu.html">Continue shopping</a>
+  </aside>
+</div>
