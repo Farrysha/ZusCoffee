@@ -1,0 +1,110 @@
+<!-- Product catalogue (FR-08, requirement 5.iii): list, add and edit.
+     All dynamic changes go through api/ without reloading the page. -->
+<div class="worksheet__head" data-page="products">
+  <div>
+    <h1 class="display title-md">Products</h1>
+    <p class="muted u-m0" data-products-total>Loading&hellip;</p>
+  </div>
+  <button type="button" class="btn btn--primary" data-product-new>Add product</button>
+</div>
+
+<section class="card u-mb-1" data-product-form-card hidden>
+  <div class="card__head">
+    <h2 class="display title-md u-m0" data-form-title>Add product</h2>
+  </div>
+
+  <form class="stack" data-product-form novalidate>
+    <input type="hidden" name="id" value="">
+
+    <div class="field">
+      <label for="pf-name">Name</label>
+      <div class="input-shell">
+        <input id="pf-name" name="name" type="text" maxlength="100" autocomplete="off" required>
+      </div>
+      <span class="field-error" data-error-for="name"></span>
+    </div>
+
+    <div class="field">
+      <label for="pf-category">Category</label>
+      <select id="pf-category" name="category" required>
+        <option value="">Choose&hellip;</option>
+        <option value="coffee">Coffee</option>
+        <option value="non-coffee">Non-coffee</option>
+        <option value="food">Food</option>
+      </select>
+      <span class="field-error" data-error-for="category"></span>
+    </div>
+
+    <div class="field">
+      <label for="pf-price">Base price (RM)</label>
+      <div class="input-shell">
+        <input id="pf-price" name="base_price" type="text" inputmode="decimal" maxlength="6" placeholder="8.90" required>
+      </div>
+      <span class="field-error" data-error-for="base_price"></span>
+    </div>
+
+    <div class="field">
+      <label for="pf-description">Description</label>
+      <textarea id="pf-description" name="description" rows="3" maxlength="500"></textarea>
+      <span class="field-error" data-error-for="description"></span>
+    </div>
+
+    <div class="field">
+      <label for="pf-image">Image</label>
+      <select id="pf-image" name="image"></select>
+      <span class="field-error" data-error-for="image"></span>
+    </div>
+
+    <label class="check">
+      <input type="checkbox" name="is_active" checked>
+      <span>Active (shown on the menu)</span>
+    </label>
+
+    <div class="field-row">
+      <button type="button" class="btn btn--ghost" data-product-cancel>Cancel</button>
+      <button type="submit" class="btn btn--primary" data-product-submit>Save product</button>
+    </div>
+  </form>
+</section>
+
+<section class="card">
+  <div class="toolbar">
+    <span class="search-pill u-grow-14">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
+           stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+      <label class="skip-link" for="product-search">Search products</label>
+      <input type="search" id="product-search" placeholder="Search by name" maxlength="80" class="u-grow">
+    </span>
+
+    <label for="product-category">Category</label>
+    <select id="product-category" class="u-w-10">
+      <option value="">All</option>
+      <option value="coffee">Coffee</option>
+      <option value="non-coffee">Non-coffee</option>
+      <option value="food">Food</option>
+    </select>
+
+    <label for="product-status">Status</label>
+    <select id="product-status" class="u-w-10">
+      <option value="">All</option>
+      <option value="active">Active</option>
+      <option value="inactive">Inactive</option>
+    </select>
+  </div>
+
+  <div class="table-scroll">
+    <table class="data">
+      <thead>
+        <tr><th>#</th><th>Product</th><th>Category</th><th>Price (RM)</th><th>Status</th><th>Action</th></tr>
+      </thead>
+      <tbody data-products-body>
+        <tr><td colspan="6" class="cell-empty">Loading&hellip;</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <nav class="pagination" data-products-pager aria-label="Pagination"></nav>
+</section>
+
+<!-- defer: runs after api.js and ui.js (loaded at the end of the layout) -->
+<script defer src="{{BASE_URL}}/assets/js/admin-products.js"></script>
