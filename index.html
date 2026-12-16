@@ -12,7 +12,8 @@
 <meta name="description" content="ZUS Coffee e-commerce prototype - TMF3973 Web Application Development, Group G03, UNIMAS.">
 <title>ZUS Coffee &middot; Online ordering prototype</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/zus.css">
+<link rel="stylesheet" href="assets/css/zus.css?v=20261216b">
+<link rel="stylesheet" href="assets/css/menu.css?v=20261216">
 </head>
 <body class="app">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -27,6 +28,7 @@
     <nav class="topnav__links" aria-label="Main navigation">
       <a href="index.html" aria-current="page">Home</a>
       <a href="menu.html">Menu</a>
+      <a href="customer/cart.php" data-needs-perm="cart.manage" hidden>Cart</a>
       <a href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
       <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
       <a href="staff/orders.php" data-needs-perm="orderqueue.view" hidden>Order queue</a>
@@ -44,57 +46,51 @@
 
   <section class="card hero">
     <div>
-      <p class="kicker">Your daily dose of good</p>
+      <p class="kicker" id="home-kicker">Your daily dose of good</p>
       <h1 class="display title-xl">Good Coffee. Good Vibes.</h1>
-      <p class="u-measure">
-        Browse the menu as a guest. Create a member account to build a cart,
-        check out with our simulated payment and follow every order.
+      <p class="u-measure" id="home-lead">
+        Look through the menu without an account. Sign in when you want
+        to keep a cart and place an order.
       </p>
-      <div class="actions">
+      <div class="actions" id="home-actions">
         <a class="btn btn--primary btn--pill" href="menu.html">Browse the menu</a>
-        <a class="btn btn--ghost btn--pill" href="register.html">Create an account</a>
-        <a class="btn btn--quiet btn--pill" href="login.html">Log in</a>
+        <a class="btn btn--ghost btn--pill" href="register.html" data-guest-only>Create an account</a>
+        <a class="btn btn--quiet btn--pill" href="login.html" data-guest-only>Log in</a>
       </div>
     </div>
   </section>
 
-  <section class="card u-mt">
+  <section class="card u-mt" aria-labelledby="featured-title">
     <div class="card__head">
       <div>
-        <h2>You are browsing as <span class="chip chip--guest" data-field="roleChip">Guest</span></h2>
-        <p class="muted">
-          Permissions this role holds in the access-control matrix
-          (<code>includes/rbac.php</code>). The list comes from
-          <code>api/session.php</code>, and the server re-checks every one of
-          them on the target page.
-        </p>
+        <h2 id="featured-title">On the menu</h2>
+        <p class="muted">A few drinks you can open and customise. The full list is on the menu.</p>
       </div>
+      <a class="btn btn--ghost btn--sm" href="menu.html">See the menu</a>
     </div>
-    <ul class="perm-list" data-permissions></ul>
+    <div class="menu-grid" id="featured-grid" data-menu-limit="3"></div>
   </section>
 
-  <section class="card u-mt">
-    <h2>Two doors into the prototype</h2>
-    <div class="cols cols--2-1 u-mt-08">
-      <div class="callout callout--cream">
-        <div>
-          <strong>Customers</strong>
-          <p>Register, then log in to order.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="login.html">Member login</a>
+  <section class="card u-mt" data-guest-only aria-labelledby="how-title">
+    <h2 id="how-title">How an order works</h2>
+    <div class="callout callout--cream u-mt-08">
+      <div>
+        <strong>1. Choose a drink</strong>
+        <p>Open the menu, filter by coffee, non-coffee or food, then set the options. The price is calculated before it goes in the cart.</p>
       </div>
-      <div class="callout callout--blue">
-        <span class="callout__icon">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"
-               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 3 5 6v5.5c0 4.3 3 7.7 7 9.5 4-1.8 7-5.2 7-9.5V6Z"/><path d="m9 12 2 2 4-4"/>
-          </svg>
-        </span>
-        <div class="u-grow-8">
-          <strong>Staff &amp; admin</strong>
-          <p>Accounts are issued by the administrator.</p>
-        </div>
-        <a class="btn btn--ghost btn--sm" href="login.html?portal=staff">Workspace login</a>
+      <a class="btn btn--ghost btn--sm" href="menu.html">Menu</a>
+    </div>
+    <div class="callout callout--cream">
+      <div>
+        <strong>2. Sign in to keep the cart</strong>
+        <p>Anyone can browse. A member account is what saves the cart and places the order. Staff and admin use the same login page.</p>
+      </div>
+      <a class="btn btn--ghost btn--sm" href="login.html">Log in</a>
+    </div>
+    <div class="callout callout--cream">
+      <div>
+        <strong>3. Choose pickup or delivery, then pay</strong>
+        <p>Checkout uses a demo card, so nothing is charged. A paid order starts as Pending and shows under My orders.</p>
       </div>
     </div>
   </section>
@@ -103,12 +99,12 @@
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Web Application Development, Group G03, UNIMAS</span>
-    <span>Payments are simulated (C-01).</span>
   </div>
 </footer>
 
 <script src="assets/js/api.js"></script>
-<script src="assets/js/ui.js"></script>
-<script src="assets/js/home.js"></script>
+<script src="assets/js/ui.js?v=20261216b"></script>
+<script src="assets/js/home.js?v=20261216b"></script>
+<script src="assets/js/menu.js?v=20261216"></script>
 </body>
 </html>

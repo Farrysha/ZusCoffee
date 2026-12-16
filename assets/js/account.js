@@ -34,14 +34,6 @@
             setValue('email', a.email);
         });
 
-        // permission list, straight from the matrix
-        ZUS.session().then(function (session) {
-            var list = document.querySelector('[data-permissions]');
-            if (!list || !session.permissions) { return; }
-            list.innerHTML = session.permissions.map(function (p) {
-                return '<li>' + UI.esc(p) + '</li>';
-            }).join('');
-        });
     }
 
     /* Idle countdown. The browser only displays it - includes/session.php

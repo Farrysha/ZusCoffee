@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<!-- PLACEHOLDER owned by the FR-02 / FR-03 task owner. The guest boundary
-     is what matters here: browsing is public, the cart is not. -->
+<!-- FR-02 storefront menu. Cards come from api/catalog.php via assets/js/menu.js. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,7 +7,8 @@
 <meta name="description" content="Menu of the ZUS Coffee e-commerce prototype.">
 <title>Menu &middot; ZUS Coffee</title>
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/zus.css">
+<link rel="stylesheet" href="assets/css/zus.css?v=20261216b">
+<link rel="stylesheet" href="assets/css/menu.css?v=20261216">
 </head>
 <body class="app">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -22,6 +22,7 @@
     <nav class="topnav__links" aria-label="Main navigation">
       <a href="index.html">Home</a>
       <a href="menu.html" aria-current="page">Menu</a>
+      <a href="customer/cart.php" data-needs-perm="cart.manage" hidden>Cart</a>
       <a href="customer/checkout.php" data-needs-perm="checkout.submit" hidden>Checkout</a>
       <a href="customer/orders.php" data-needs-perm="order.view_own" hidden>My orders</a>
       <a href="staff/orders.php" data-needs-perm="orderqueue.view" hidden>Order queue</a>
@@ -38,14 +39,26 @@
     <p class="muted">Browsing is open to everyone. Ordering needs a member account.</p>
   </header>
 
-  <ul class="pills">
-    <li><a class="pill" href="menu.html" aria-current="true">All drinks</a></li>
-    <li><a class="pill" href="menu.html?c=coffee">Coffee</a></li>
-    <li><a class="pill" href="menu.html?c=non-coffee">Non-coffee</a></li>
-    <li><a class="pill" href="menu.html?c=food">Food</a></li>
-  </ul>
+  <div class="menu-toolbar">
+    <form class="search-pill" id="menu-search-form" role="search">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+           stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/>
+      </svg>
+      <label class="sr-only" for="menu-q">Search the menu</label>
+      <input type="search" id="menu-q" name="q" placeholder="Search drinks and food" maxlength="60">
+    </form>
+    <ul class="pills">
+      <li><button type="button" class="pill" data-category="" aria-current="true">All</button></li>
+      <li><button type="button" class="pill" data-category="coffee">Coffee</button></li>
+      <li><button type="button" class="pill" data-category="non-coffee">Non-coffee</button></li>
+      <li><button type="button" class="pill" data-category="food">Food</button></li>
+    </ul>
+  </div>
 
-  <div class="callout callout--cream u-mb" data-needs-perm="account.register">
+  <p class="muted small" id="menu-count" aria-live="polite">Loading the menu&hellip;</p>
+
+  <div class="callout callout--cream u-mb" data-guest-only>
     <div>
       <strong>Browsing as a guest</strong>
       <p>Register or log in to add items to a cart and check out.</p>
@@ -56,23 +69,18 @@
     </span>
   </div>
 
-  <section class="card">
-    <h2>Product catalogue</h2>
-    <p class="muted u-m0">
-      Implemented by the FR-02 / FR-03 task owner. This page demonstrates the
-      permission boundary the account module provides.
-    </p>
-  </section>
+  <p class="muted" id="menu-empty" hidden>Nothing matches that search. Try another name or category.</p>
+  <div class="menu-grid" id="menu-grid" aria-live="polite"></div>
 </main>
 
 <footer class="site-footer">
   <div class="site-footer__inner">
     <span>ZUS Coffee e-commerce prototype &middot; TMF3973 Group G03, UNIMAS</span>
-    <span>Payments are simulated (C-01).</span>
   </div>
 </footer>
 
 <script src="assets/js/api.js"></script>
-<script src="assets/js/ui.js"></script>
+<script src="assets/js/ui.js?v=20261216b"></script>
+<script src="assets/js/menu.js?v=20261216"></script>
 </body>
 </html>
