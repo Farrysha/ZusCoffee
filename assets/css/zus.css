@@ -228,6 +228,9 @@ img, svg { max-width: 100%; height: auto; }   /* responsive media */
     width: fit-content;
 }
 
+/* .callout sets display:flex, which beats the browser's [hidden] rule. */
+[hidden] { display: none !important; }
+
 /* soft call-out under the button ("New to ZUS?" / "Authorized members only") */
 .callout {
     display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center;

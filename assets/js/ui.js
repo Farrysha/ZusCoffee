@@ -173,9 +173,14 @@
                 '<a class="btn btn--primary btn--sm" href="' + ZUS.url('register.html') + '">Register</a>';
         }
 
-        // Links that only make sense for certain roles
+        // Links that only make sense for certain roles.
+        // account.register is public, so a "register" banner cannot use it
+        // to mean "guests only". data-guest-only follows the login itself.
         document.querySelectorAll('[data-needs-perm]').forEach(function (el) {
             el.hidden = !ZUS.can(el.getAttribute('data-needs-perm'));
+        });
+        document.querySelectorAll('[data-guest-only]').forEach(function (el) {
+            if (session.loggedIn) { el.remove(); }
         });
     }
 

@@ -1,0 +1,71 @@
+/* FR-02 menu grid. Tokens come from zus.css. No inline styles. */
+
+.sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.menu-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .75rem 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+.menu-toolbar .search-pill { flex: 1 1 16rem; max-width: 28rem; }
+.menu-toolbar .pills { margin: 0; }
+
+button.pill {
+    font: inherit;
+    cursor: pointer;
+}
+
+.menu-grid {
+    display: grid;
+    gap: var(--gap);
+    grid-template-columns: minmax(0, 1fr);
+}
+.menu-grid > * { min-width: 0; }
+
+@media (min-width: 40rem) {
+    .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 64rem) {
+    .menu-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.menu-card {
+    display: flex;
+    flex-direction: column;
+    background: var(--white);
+    border: 1px solid var(--line-soft);
+    border-radius: var(--r-md);
+    overflow: hidden;
+    min-width: 0;
+}
+.menu-card img {
+    width: 100%;
+    height: 11rem;
+    object-fit: contain;
+    background: linear-gradient(160deg, var(--blue-050), var(--cream-200));
+}
+.menu-card__body {
+    display: flex;
+    flex-direction: column;
+    gap: .35rem;
+    padding: 1rem 1rem 1.1rem;
+    min-width: 0;
+}
+.menu-card__body h3 { margin: 0; font-size: 1.15rem; }
+.menu-card__body .kicker { margin: 0; }
+.menu-card__body .btn { align-self: flex-start; margin-top: .35rem; }
+.menu-card__row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem .75rem;
+    align-items: center;
+    justify-content: space-between;
+}
+.menu-card__price { font-weight: 700; }
+.menu-card.is-off { opacity: .78; }
