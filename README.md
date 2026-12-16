@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Account, Session & Access Control module
 **ZUS Coffee E-Commerce Web Application — TMF3973 Web Application Development, Group G03**
 
@@ -479,4 +478,3 @@ Orders table expectations: `orders.user_id` → `users.id`, `orders.outlet_id` �
 =======
 # ZusCoffee
 A project prototype dummy e-commerce Zus Coffee for TMF3973 Web Application Development
->>>>>>> origin/main
