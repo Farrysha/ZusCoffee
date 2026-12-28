@@ -274,3 +274,45 @@ progress.bar--gold::-moz-progress-bar      { background: var(--gold-500); }
     .opt-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media print { .buybar, .mode-toggle { display: none !important; } }
+
+
+/* ------------------------------------------------------------------ *
+   6. Confirmation pop-up (fulfilment.html)
+   Native <dialog>: centred, page dimmed behind, Esc closes.
+ * ------------------------------------------------------------------ */
+.zus-modal {
+    width: min(92vw, 25rem); max-height: 90vh; overflow: auto;
+    padding: 1.6rem 1.5rem 1.4rem; border: 0; border-radius: var(--r-lg);
+    background: var(--white); color: var(--ink-body); box-shadow: var(--shadow-lg);
+    text-align: center;
+}
+.zus-modal[open] { animation: modal-in .22s ease-out; }
+.zus-modal::backdrop { background: rgba(17, 26, 63, .45); backdrop-filter: blur(2px); }
+@keyframes modal-in { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+
+.zus-modal__icon {
+    width: 3.4rem; height: 3.4rem; margin: 0 auto .8rem; border-radius: 50%;
+    display: grid; place-items: center; color: var(--white);
+    background: var(--navy-800); box-shadow: 0 0 0 6px var(--gold-100);
+}
+.zus-modal__title { margin: 0 0 .25rem; font-size: 1.3rem; color: var(--ink); }
+.zus-modal__sub   { margin: 0 0 1rem; color: var(--ink-muted); font-size: .9rem; }
+.zus-modal__list  {
+    text-align: left; padding: .8rem .9rem; margin-bottom: 1rem;
+    background: var(--cream-050); border: 1px solid var(--line); border-radius: var(--r-sm);
+}
+/* long values (address, outlet name) wrap instead of running off a phone screen */
+.zus-modal__list li span:first-child { white-space: nowrap; flex: 0 0 auto; }
+.zus-modal__list li span:last-child  { white-space: normal; text-align: right; min-width: 0; overflow-wrap: anywhere; }
+.zus-modal__bar {
+    height: 4px; border-radius: var(--r-pill); background: var(--gold-100);
+    overflow: hidden; margin-bottom: .45rem;
+}
+.zus-modal__bar span { display: block; height: 100%; width: 0; background: var(--gold-500); }
+.zus-modal__bar.is-running span { animation: modal-bar 5s linear forwards; }
+@keyframes modal-bar { to { width: 100%; } }
+.zus-modal__count { margin: 0 0 .9rem; font-size: .8rem; color: var(--ink-muted); }
+.zus-modal__actions { display: grid; gap: .55rem; }
+@media (prefers-reduced-motion: reduce) {
+    .zus-modal[open] { animation: none; }
+}

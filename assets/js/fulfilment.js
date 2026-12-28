@@ -13,6 +13,9 @@
      - Area -> distance -> delivery fee, free-delivery bar and ETA update
      - Confirm -> POST api/fulfilment.php; the server re-validates every
        field and recalculates the fee itself (the preview is never trusted)
+     - after a successful Confirm a pop-up summarises the choice; with drinks
+       in the cart it counts down 5 s and opens customer/checkout.php
+       (the customer can stay instead)
 
    All server text is written with textContent (no innerHTML), so an
    outlet or area name cannot inject markup (XSS).
@@ -369,17 +372,92 @@
                 UI.toast('error', data.error || 'Could not save.');
                 return;
             }
-            var f = data.fulfilment;
-            UI.flash('success', data.message + (f.mode === 'delivery'
-                ? ' Delivery fee ' + (cents(f.delivery_fee) === 0 ? 'FREE' : rm(cents(f.delivery_fee))) +
-                  ', arriving in about ' + f.eta_minutes + ' min.'
-                : ' Ready in about ' + f.prep_minutes + ' min.'));
-            $('after-save').hidden = false;
-            $('after-save').querySelectorAll('[data-needs-perm]').forEach(function (a) {
-                var perm = a.getAttribute('data-needs-perm');
-                a.hidden = !ZUS.can(perm);
-            });
+            showConfirmModal(data.fulfilment);
         });
+    }
+
+    /* ================================================================
+       Confirmation pop-up (replaces the banner + row of buttons)
+
+       Cart has drinks -> "Proceed to checkout" with a 5 s countdown that
+                          takes the customer to customer/checkout.php by
+                          itself; "Stay on this page" or Esc cancels it.
+       Cart is empty   -> no countdown; the main button becomes
+                          "Add a drink" instead of checkout.
+       Everything is written with textContent (no innerHTML).
+       ================================================================ */
+    var REDIRECT_SECONDS = 5;
+    var countdown = null;
+
+    function stopCountdown() {
+        if (countdown) { clearInterval(countdown); countdown = null; }
+        $('cm-bar').hidden = true;
+        $('cm-bar').classList.remove('is-running');
+        $('cm-count').hidden = true;
+    }
+
+    function closeModal() {
+        stopCountdown();
+        var d = $('confirm-modal');
+        if (d.open) { if (typeof d.close === 'function') { d.close(); } else { d.removeAttribute('open'); } }
+    }
+
+    function showConfirmModal(f) {
+        var d = $('confirm-modal');
+        var pickup = f.mode === 'pickup';
+        var hasDrinks = state.cart.count > 0 && ZUS.can('checkout.submit');
+
+        $('cm-title').textContent = pickup ? 'Pickup confirmed' : 'Delivery confirmed';
+        $('cm-sub').textContent = pickup
+            ? 'Collect your order at the counter.'
+            : 'Your order will be delivered to ' + f.area + '.';
+
+        var list = $('cm-list');
+        list.textContent = '';
+        row(list, 'Outlet', f.outlet_name);
+        if (!pickup) {
+            row(list, 'Deliver to', f.address_line + ', ' + f.postcode);
+            var fee = cents(f.delivery_fee);
+            row(list, 'Delivery fee', fee === 0 ? 'FREE' : rm(fee), fee === 0 ? 'is-free' : null);
+        }
+        row(list, pickup ? 'Ready in' : 'Arrives in',
+            '~' + (pickup ? f.prep_minutes : f.eta_minutes) + ' min');
+        row(list, 'Cart', state.cart.count
+            ? state.cart.count + ' item' + (state.cart.count === 1 ? '' : 's') + ' \u00b7 ' + rm(state.cart.subtotalCents)
+            : 'Empty');
+
+        var go = $('cm-go');
+        if (hasDrinks) {
+            go.setAttribute('href', ZUS.url('customer/checkout.php'));
+            go.firstChild.textContent = 'Proceed to checkout ';
+        } else {
+            go.setAttribute('href', ZUS.url('product.html'));
+            go.firstChild.textContent = 'Add a drink ';
+        }
+
+        if (typeof d.showModal === 'function') { d.showModal(); } else { d.setAttribute('open', ''); }
+        go.focus();
+
+        stopCountdown();
+        if (!hasDrinks) { return; }
+
+        // Auto-redirect (lecturer's suggestion), shown as a gold bar + text.
+        var left = REDIRECT_SECONDS;
+        var count = $('cm-count');
+        count.hidden = false;
+        count.textContent = 'Taking you to checkout in ' + left + 's\u2026';
+        $('cm-bar').hidden = false;
+        void $('cm-bar').offsetWidth;              // restart the CSS animation
+        $('cm-bar').classList.add('is-running');
+        countdown = setInterval(function () {
+            left -= 1;
+            if (left <= 0) {
+                stopCountdown();
+                ZUS.go('customer/checkout.php');
+                return;
+            }
+            count.textContent = 'Taking you to checkout in ' + left + 's\u2026';
+        }, 1000);
     }
 
     /* ================================================================
@@ -443,6 +521,14 @@
             }
         });
         form.addEventListener('submit', save);
+
+        // pop-up: "Stay" closes it, Esc / backdrop click also cancel the countdown
+        $('cm-stay').addEventListener('click', closeModal);
+        $('confirm-modal').addEventListener('cancel', stopCountdown);       // Esc key
+        $('confirm-modal').addEventListener('close', stopCountdown);
+        $('confirm-modal').addEventListener('click', function (e) {
+            if (e.target === this) { closeModal(); }                         // click outside the card
+        });
 
         $('outlet-search').addEventListener('input', renderOutlets);
 
