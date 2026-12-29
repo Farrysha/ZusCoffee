@@ -475,6 +475,25 @@ Orders table expectations: `orders.user_id` â†’ `users.id`, `orders.outlet_id` â
       it belongs in that table with the prompts used and the changes the group
       made (configuration, outlet names, integration with each member's pages,
       test evidence).
+
+## 11. Second draft changes
+
+### FR-04 Outlet & Fulfilment (Nurirzam Zeana, 102885)
+Changed after feedback on the first draft, to make the step from fulfilment to
+checkout smoother (merged in PR #9).
+
+* **Confirmation pop-up.** After the customer presses *Confirm pickup* or
+  *Confirm delivery* on `fulfilment.html`, a pop-up now shows a short summary
+  (outlet, delivery address, delivery fee, ready/arrival time, cart). It
+  replaces the green banner and the row of buttons under the summary.
+* **Auto-redirect to checkout.** If the cart has items, the pop-up counts down
+  5 seconds and opens `customer/checkout.php` (FR-06). The customer can press
+  *Proceed to checkout* to go straight away, or *Stay on this page* / Esc /
+  click outside to cancel.
+* **Empty cart.** No redirect; the main button becomes *Add a drink*.
+* **Files changed:** `fulfilment.html`, `assets/js/fulfilment.js`,
+  `assets/css/order.css`. No database or API changes.
+
 =======
 # ZusCoffee
 A project prototype dummy e-commerce Zus Coffee for TMF3973 Web Application Development
